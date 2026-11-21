@@ -1,7 +1,7 @@
 // Datos de la web del Kangretx Old Stars.
 // Para actualizar: cambia estos datos y vuelve a subir la carpeta a Netlify.
 window.DATOS = {
- "actualizado": "2026-11-16",
+ "actualizado": "2026-11-21",
  "partidos": [
   {
    "id": "j01",
@@ -58,13 +58,13 @@ window.DATOS = {
   {
    "id": "j05",
    "descanso": false,
-   "ellos": null,
+   "ellos": 70,
    "fecha": "2026-11-21",
    "hora": "18:45",
    "jornada": 5,
    "local": true,
    "lugar": "Polideportivo L.0.3. · Sansomendi, Vitoria",
-   "nos": null,
+   "nos": 48,
    "notas": "",
    "rival": "MENDEBALDEA"
   },
@@ -78,7 +78,7 @@ window.DATOS = {
    "local": false,
    "lugar": "",
    "nos": null,
-   "notas": "",
+   "notas": "Día y hora pendientes de confirmar por la federación.",
    "rival": "ATZURRA SUGOIAK"
   },
   {
@@ -436,62 +436,134 @@ window.DATOS = {
     "tli": 6,
     "f": 2
    }
+  },
+  "j05": {
+   "gaizka": {
+    "t2": 5,
+    "t3": 0,
+    "tl": 1,
+    "tli": 3,
+    "f": 2
+   },
+   "andres": {
+    "t2": 0,
+    "t3": 0,
+    "tl": 1,
+    "tli": 2,
+    "f": 1
+   },
+   "mario": {
+    "t2": 1,
+    "t3": 0,
+    "tl": 0,
+    "tli": 0,
+    "f": 1
+   },
+   "rueda": {
+    "t2": 0,
+    "t3": 0,
+    "tl": 0,
+    "tli": 2,
+    "f": 5
+   },
+   "mitxel": {
+    "t2": 1,
+    "t3": 0,
+    "tl": 0,
+    "tli": 1,
+    "f": 4
+   },
+   "casas": {
+    "t2": 2,
+    "t3": 1,
+    "tl": 0,
+    "tli": 0,
+    "f": 2
+   },
+   "pani": {
+    "t2": 3,
+    "t3": 0,
+    "tl": 0,
+    "tli": 0,
+    "f": 3
+   },
+   "gabri": {
+    "t2": 2,
+    "t3": 0,
+    "tl": 0,
+    "tli": 2,
+    "f": 2
+   },
+   "josu": {
+    "t2": 4,
+    "t3": 0,
+    "tl": 0,
+    "tli": 3,
+    "f": 1
+   },
+   "magoo": {
+    "t2": 2,
+    "t3": 1,
+    "tl": 0,
+    "tli": 0,
+    "f": 0
+   }
   }
  },
  "clasi": [
   {
    "equipo": "BAIGENE CORAZONISTAS",
-   "j": 4,
-   "g": 3,
+   "j": 5,
+   "g": 4,
    "p": 1,
-   "tf": 247,
-   "tc": 176,
-   "pts": 7
+   "tf": 313,
+   "tc": 237,
+   "pts": 9
   },
   {
    "equipo": "MENDEBALDEA",
-   "j": 3,
-   "g": 3,
+   "j": 4,
+   "g": 4,
    "p": 0,
-   "tf": 197,
-   "tc": 159,
-   "pts": 6
+   "tf": 267,
+   "tc": 207,
+   "pts": 8
   },
   {
    "equipo": "C.B. MAKOAK",
-   "j": 3,
-   "g": 2,
-   "p": 1,
-   "tf": 190,
-   "tc": 144,
-   "pts": 5
-  },
-  {
-   "equipo": "KANGRETX OLD STARS",
-   "j": 3,
-   "g": 2,
-   "p": 1,
-   "tf": 167,
-   "tc": 162,
-   "pts": 5
-  },
-  {
-   "equipo": "CARMELITAS-BASABIDE",
    "j": 4,
-   "g": 1,
-   "p": 3,
-   "tf": 217,
-   "tc": 285,
-   "pts": 5
+   "g": 2,
+   "p": 2,
+   "tf": 251,
+   "tc": 210,
+   "pts": 6
   },
   {
    "equipo": "ATZURRA SUGOIAK",
-   "j": 3,
-   "g": 1,
+   "j": 4,
+   "g": 2,
    "p": 2,
-   "tf": 157,
-   "tc": 172,
-   "pts": 4
+   "tf": 225,
+   "tc": 228,
+   "pts": 6
+  },
+  {
+   "equipo": "KANGRETX OLD STARS",
+   "j": 4,
+   "g": 2,
+   "p": 2,
+   "tf": 215,
+   "tc": 232,
+   "pts": 6
+  },
+  {
+   "equipo": "CARMELITAS-BASABIDE",
+   "j": 5,
+   "g": 1,
+   "p": 4,
+   "tf": 273,
+   "tc": 353,
+   "pts": 6
   },
   {
    "equipo": "OCCIDENT ATELARI LAKUA BASKET",
@@ -504,7 +576,7 @@ window.DATOS = {
   }
  ],
  "ajustes": {
-  "clasificacion_jornada": "4",
+  "clasificacion_jornada": "5",
   "web_federacion": "https://www.basketaraba.com/es/fab-online/calendario-y-resultados-federacion-alavesa-de-baloncesto?grupo=1003&seccion=2"
  },
  "noticias": [
@@ -565,6 +637,22 @@ window.DATOS = {
     "Magoo volvió a ser el máximo anotador con 18 puntos y dos triples. René puso 10, Josu 5 y Mario fue un reloj desde el tiro libre: 4 de 4. Gaizka lo dejó todo en defensa y terminó eliminado con cinco faltas. Baigene Corazonistas, que llegaba con tres victorias en tres partidos, se lleva su primera derrota de la temporada.",
     "Con esta victoria, el Kangretx suma 2–1 y sube al tercer puesto. La próxima jornada, en casa contra Mendebaldea. Y a Mitxel, que alguien le lleve un caldo.",
     "Nunca subestimes el corazón de un campeón."
+   ]
+  },
+  {
+   "id": "ong-mendebaldea",
+   "fecha": "2026-11-21",
+   "seccion": "Crónica",
+   "titular": "Una ONG en defensa: Mendebaldea pasa por encima del Kangretx (48–70)",
+   "entradilla": "Mal partido en el L.0.3.: 70 puntos encajados, 2 de 13 en tiros libres y un solo consuelo, el buen rollo. Lo mejor de la tarde, el K.O. del final.",
+   "cuerpo": [
+    "Hay tardes que conviene olvidar rápido y la de este sábado es una de ellas. El Kangretx Old Stars cayó 48–70 ante Mendebaldea en el polideportivo L.0.3., una derrota que deja al equipo con 2 victorias y 2 derrotas.",
+    "El primer cuarto ya lo dijo todo: 11–28. En defensa el equipo fue una ONG, repartiendo canastas fáciles a quien las pidiera, y Mendebaldea no rechazó ninguna donación. Mayero (18 puntos y 3 triples) y Subijana (14) hicieron lo que quisieron.",
+    "En ataque, el acierto brilló por su ausencia. Menos puntería que el Baskonia de Juan Pedro Cazorla, resumía alguien en el banquillo. Los números le dan la razón: 2 de 13 en tiros libres y solo 2 triples, frente a los 7 del rival.",
+    "Hubo un pequeño destello: el segundo cuarto se ganó 12–9 y al descanso el marcador era un 23–37 que todavía invitaba a soñar. Duró poco: un 11–22 en el tercer cuarto (34–59) cerró el partido.",
+    "Gaizka fue el máximo anotador con 11 puntos, seguido de Josu (8), Casas y Magoo (7 cada uno) y Pani (6). Rueda se fue eliminado con cinco faltas.",
+    "Nuestro único consuelo es el buen rollo, y eso no hay quien nos lo quite. De hecho, lo mejor de la tarde llegó después del bocinazo final: el K.O. que jugamos los del equipo, con más tensión, más gritos y más celebraciones que los 40 minutos anteriores.",
+    "Próxima parada: la visita a Atzurra Sugoiak en la jornada 6, con día y hora todavía por confirmar. Toca ajustar la defensa. Y los tiros libres."
    ]
   }
  ],
@@ -677,24 +765,24 @@ window.DATOS = {
     {
      "local": "C.B. MAKOAK",
      "visitante": "BAIGENE CORAZONISTAS",
-     "pl": null,
-     "pv": null,
+     "pl": 61,
+     "pv": 66,
      "fecha": "2026-11-21",
      "hora": "17:00"
     },
     {
      "local": "KANGRETX OLD STARS",
      "visitante": "MENDEBALDEA",
-     "pl": null,
-     "pv": null,
+     "pl": 48,
+     "pv": 70,
      "fecha": "2026-11-21",
      "hora": "18:45"
     },
     {
      "local": "CARMELITAS-BASABIDE",
      "visitante": "ATZURRA SUGOIAK",
-     "pl": null,
-     "pv": null,
+     "pl": 56,
+     "pv": 68,
      "fecha": "2026-11-21",
      "hora": "18:30"
     }
