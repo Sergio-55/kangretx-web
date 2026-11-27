@@ -659,7 +659,7 @@ window.DATOS = {
    "id": "previa-atzurra-ojeador",
    "fecha": "2026-11-27",
    "seccion": "Previa",
-   "titular": "Fito, el ojeador llegado de Gran Canaria, estará en Ibaiondo para ver al Kangretx",
+   "titular": "Un ojeador llegado de Gran Canaria estará en Ibaiondo para ver al Kangretx",
    "entradilla": "Atzurra Sugoiak – Kangretx Old Stars, domingo 29 a las 16:00 en Ibaiondo (módulo 3). En la grada, un visitante muy especial: un cazatalentos que ha cruzado el Atlántico en busca del mejor talento octogenario de la península.",
    "cuerpo": [
     "Este domingo hay partido con morbo y con público internacional. El Kangretx visita a Atzurra Sugoiak en el polideportivo Ibaiondo (módulo 3) a las 16:00, y lo hará con un invitado de lujo en la grada: Fito, un ojeador llegado expresamente desde Gran Canaria.",
