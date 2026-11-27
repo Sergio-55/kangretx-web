@@ -659,16 +659,18 @@ window.DATOS = {
    "id": "previa-atzurra-ojeador",
    "fecha": "2026-11-27",
    "seccion": "Previa",
-   "titular": "Un ojeador llegado de Gran Canaria estará en Ibaiondo para ver al Kangretx",
+   "titular": "Fito, el ojeador llegado de Gran Canaria, estará en Ibaiondo para ver al Kangretx",
    "entradilla": "Atzurra Sugoiak – Kangretx Old Stars, domingo 29 a las 16:00 en Ibaiondo (módulo 3). En la grada, un visitante muy especial: un cazatalentos que ha cruzado el Atlántico en busca del mejor talento octogenario de la península.",
    "cuerpo": [
-    "Este domingo hay partido con morbo y con público internacional. El Kangretx visita a Atzurra Sugoiak en el polideportivo Ibaiondo (módulo 3) a las 16:00, y lo hará con un invitado de lujo en la grada: un ojeador llegado expresamente desde Gran Canaria.",
-    "Según ha podido saber esta redacción, el visitante es amigo de Mitxel y trabaja para un ambicioso proyecto de las islas que busca reforzarse con veteranía de verdad. No le interesan los centímetros ni el salto vertical. Su especialidad es el talento octogenario: jugadores con trienios, rodilla con historia y una lectura del juego forjada en pabellones sin calefacción.",
-    "Su libreta tiene apartados muy concretos: capacidad para bajar a defender sin pedir el cambio, puntería desde el tiro libre (aquí el Kangretx tiene margen de mejora tras el 2 de 13 ante Mendebaldea), resistencia al cuarto periodo y, sobre todo, nivel en el tercer tiempo. En este último apartado, el equipo parte como favorito.",
+    "Este domingo hay partido con morbo y con público internacional. El Kangretx visita a Atzurra Sugoiak en el polideportivo Ibaiondo (módulo 3) a las 16:00, y lo hará con un invitado de lujo en la grada: Fito, un ojeador llegado expresamente desde Gran Canaria.",
+    "Según ha podido saber esta redacción, Fito es amigo de Mitxel y trabaja para un ambicioso proyecto de las islas que busca reforzarse con veteranía de verdad. No le interesan los centímetros ni el salto vertical. Su especialidad es el talento octogenario: jugadores con trienios, rodilla con historia y una lectura del juego forjada en pabellones sin calefacción.",
+    "La libreta de Fito tiene apartados muy concretos: capacidad para bajar a defender sin pedir el cambio, puntería desde el tiro libre (aquí el Kangretx tiene margen de mejora tras el 2 de 13 ante Mendebaldea), resistencia al cuarto periodo y, sobre todo, nivel en el tercer tiempo. En este último apartado, el equipo parte como favorito.",
     "Fuentes del vestuario aseguran que algunos jugadores ya han preguntado por el clima de Las Palmas, y que más de uno se plantea jugar con crema solar para ir haciéndose a la idea.",
-    "En lo deportivo, el partido es clave. Atzurra (2–2) y Kangretx (2–2) llegan empatados a 6 puntos en la zona media de la tabla, junto a Makoak. Los locales vienen de ganar 56–68 en la pista de Carmelitas; el Kangretx, de encajar 70 puntos ante Mendebaldea. Toca cerrar la zona, cuidar el rebote y meter los tiros libres. Hay un ojeador mirando.",
-    "Bienvenido a Vitoria. Que disfrute del partido y, si se lleva a alguien, que sea después del K.O."
-   ]
+    "En lo deportivo, el partido es clave. Atzurra (2–2) y Kangretx (2–2) llegan empatados a 6 puntos en la zona media de la tabla, junto a Makoak. Los locales vienen de ganar 56–68 en la pista de Carmelitas; el Kangretx, de encajar 70 puntos ante Mendebaldea. Toca cerrar la zona, cuidar el rebote y meter los tiros libres. Fito estará mirando.",
+    "Bienvenido a Vitoria, Fito. Que disfrutes del partido y, si te llevas a alguien, que sea después del K.O."
+   ],
+   "imagen": "noticias/ojeador-fito.jpg",
+   "pie": "Fito toma notas durante una de sus últimas misiones de scouting."
   }
  ],
  "grupo": [
