@@ -1,7 +1,7 @@
 // Datos de la web del Kangretx Old Stars.
 // Para actualizar: cambia estos datos y vuelve a subir la carpeta a Netlify.
 window.DATOS = {
- "actualizado": "2026-11-21",
+ "actualizado": "2026-11-27",
  "partidos": [
   {
    "id": "j01",
@@ -73,12 +73,12 @@ window.DATOS = {
    "descanso": false,
    "ellos": null,
    "fecha": "2026-11-29",
-   "hora": "",
+   "hora": "16:00",
    "jornada": 6,
    "local": false,
-   "lugar": "",
+   "lugar": "Polideportivo Ibaiondo (módulo 3) · Landaberde, Vitoria",
    "nos": null,
-   "notas": "Día y hora pendientes de confirmar por la federación.",
+   "notas": "",
    "rival": "ATZURRA SUGOIAK"
   },
   {
@@ -654,6 +654,21 @@ window.DATOS = {
     "Nuestro único consuelo es el buen rollo, y eso no hay quien nos lo quite. De hecho, lo mejor de la tarde llegó después del bocinazo final: el K.O. que jugamos los del equipo, con más tensión, más gritos y más celebraciones que los 40 minutos anteriores.",
     "Próxima parada: la visita a Atzurra Sugoiak en la jornada 6, con día y hora todavía por confirmar. Toca ajustar la defensa. Y los tiros libres."
    ]
+  },
+  {
+   "id": "previa-atzurra-ojeador",
+   "fecha": "2026-11-27",
+   "seccion": "Previa",
+   "titular": "Un ojeador llegado de Gran Canaria estará en Ibaiondo para ver al Kangretx",
+   "entradilla": "Atzurra Sugoiak – Kangretx Old Stars, domingo 29 a las 16:00 en Ibaiondo (módulo 3). En la grada, un visitante muy especial: un cazatalentos que ha cruzado el Atlántico en busca del mejor talento octogenario de la península.",
+   "cuerpo": [
+    "Este domingo hay partido con morbo y con público internacional. El Kangretx visita a Atzurra Sugoiak en el polideportivo Ibaiondo (módulo 3) a las 16:00, y lo hará con un invitado de lujo en la grada: un ojeador llegado expresamente desde Gran Canaria.",
+    "Según ha podido saber esta redacción, el visitante es amigo de Mitxel y trabaja para un ambicioso proyecto de las islas que busca reforzarse con veteranía de verdad. No le interesan los centímetros ni el salto vertical. Su especialidad es el talento octogenario: jugadores con trienios, rodilla con historia y una lectura del juego forjada en pabellones sin calefacción.",
+    "Su libreta tiene apartados muy concretos: capacidad para bajar a defender sin pedir el cambio, puntería desde el tiro libre (aquí el Kangretx tiene margen de mejora tras el 2 de 13 ante Mendebaldea), resistencia al cuarto periodo y, sobre todo, nivel en el tercer tiempo. En este último apartado, el equipo parte como favorito.",
+    "Fuentes del vestuario aseguran que algunos jugadores ya han preguntado por el clima de Las Palmas, y que más de uno se plantea jugar con crema solar para ir haciéndose a la idea.",
+    "En lo deportivo, el partido es clave. Atzurra (2–2) y Kangretx (2–2) llegan empatados a 6 puntos en la zona media de la tabla, junto a Makoak. Los locales vienen de ganar 56–68 en la pista de Carmelitas; el Kangretx, de encajar 70 puntos ante Mendebaldea. Toca cerrar la zona, cuidar el rebote y meter los tiros libres. Hay un ojeador mirando.",
+    "Bienvenido a Vitoria. Que disfrute del partido y, si se lleva a alguien, que sea después del K.O."
+   ]
   }
  ],
  "grupo": [
@@ -797,19 +812,25 @@ window.DATOS = {
      "local": "ATZURRA SUGOIAK",
      "visitante": "KANGRETX OLD STARS",
      "pl": null,
-     "pv": null
+     "pv": null,
+     "fecha": "2026-11-29",
+     "hora": "16:00"
     },
     {
      "local": "MENDEBALDEA",
      "visitante": "C.B. MAKOAK",
      "pl": null,
-     "pv": null
+     "pv": null,
+     "fecha": "2026-11-29",
+     "hora": "19:45"
     },
     {
      "local": "OCCIDENT ATELARI LAKUA BASKET",
      "visitante": "CARMELITAS-BASABIDE",
      "pl": null,
-     "pv": null
+     "pv": null,
+     "fecha": "2026-11-28",
+     "hora": "16:00"
     }
    ]
   },
