@@ -666,7 +666,7 @@ window.DATOS = {
     "Según ha podido saber esta redacción, Fito trabaja para un ambicioso proyecto de las islas que busca reforzarse con veteranía de verdad. No le interesan los centímetros ni el salto vertical. Su especialidad es el talento octogenario: jugadores con trienios, rodilla con historia y una lectura del juego forjada en pabellones sin calefacción.",
     "La libreta de Fito tiene apartados muy concretos: capacidad para bajar a defender sin pedir el cambio, puntería desde el tiro libre (aquí el Kangretx tiene margen de mejora tras el 2 de 13 ante Mendebaldea), resistencia al cuarto periodo y, sobre todo, nivel en el tercer tiempo. En este último apartado, el equipo parte como favorito.",
     "Fuentes del vestuario aseguran que algunos jugadores ya han preguntado por el clima de Las Palmas, y que más de uno se plantea jugar con crema solar para ir haciéndose a la idea.",
-    "En lo deportivo, el partido es clave. Atzurra (2–2) y Kangretx (2–2) llegan empatados a 6 puntos en la zona media de la tabla, junto a Makoak. Los locales vienen de ganar 56–68 en la pista de Carmelitas; el Kangretx, de encajar 70 puntos ante Mendebaldea. Toca cerrar la zona, cuidar el rebote y meter los tiros libres. Fito estará mirando.",
+    "En lo deportivo, el partido es clave. Atzurra (2–2) y Kangretx (2–2) llegan empatados a 6 puntos en la zona media de la tabla, junto a Makoak. Los locales vienen de ganar 56–68 en la pista de Carmelitas; el Kangretx, de encajar 70 puntos ante Mendebaldea. Toca cerrar la zona, cuidar el rebote y meter los tiros libres.",
     "Bienvenido a Vitoria, Fito. Que disfrutes del partido y, si te llevas a alguien, que sea después del K.O."
    ],
    "imagen": "noticias/ojeador-fito.jpg",
