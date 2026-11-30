@@ -756,7 +756,7 @@ window.DATOS = {
    "fecha": "2026-11-29",
    "seccion": "Crónica",
    "titular": "Papel en blanco en Ibaiondo: Atzurra frena al Kangretx (60–42)",
-   "entradilla": "Mal calentamiento, dos cuartos para entrar en el partido y un control con el pie de Maik que ya es leyenda. El ojeador llegado de Canarias se volvió sin un solo nombre en la libreta.",
+   "entradilla": "Mal calentamiento, dos cuartos para entrar en el partido y un despeje con el pie de Maik que ya es leyenda. El ojeador llegado de Canarias se volvió sin un solo nombre en la libreta.",
    "cuerpo": [
     "Segunda derrota seguida y otra tarde para pasar página cuanto antes. El Kangretx Old Stars cayó 60–42 en la pista de Atzurra Sugoiak, en el polideportivo Ibaiondo, y suma ya 2 victorias y 3 derrotas.",
     "El partido se empezó a perder antes del salto inicial. El calentamiento fue más una tertulia que una activación, y se notó: al equipo le costó dos cuartos entrar en el partido. Cuando por fin se despertó, Atzurra ya tenía el colchón que necesitaba.",
