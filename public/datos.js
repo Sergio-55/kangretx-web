@@ -1,7 +1,7 @@
 // Datos de la web del Kangretx Old Stars.
 // Para actualizar: cambia estos datos y vuelve a subir la carpeta a Netlify.
 window.DATOS = {
- "actualizado": "2026-11-27",
+ "actualizado": "2026-11-30",
  "partidos": [
   {
    "id": "j01",
@@ -71,13 +71,13 @@ window.DATOS = {
   {
    "id": "j06",
    "descanso": false,
-   "ellos": null,
+   "ellos": 60,
    "fecha": "2026-11-29",
    "hora": "16:00",
    "jornada": 6,
    "local": false,
    "lugar": "Polideportivo Ibaiondo (módulo 3) · Landaberde, Vitoria",
-   "nos": null,
+   "nos": 42,
    "notas": "",
    "rival": "ATZURRA SUGOIAK"
   },
@@ -508,6 +508,85 @@ window.DATOS = {
     "tli": 0,
     "f": 0
    }
+  },
+  "j06": {
+   "magoo": {
+    "t2": 4,
+    "t3": 0,
+    "tl": 1,
+    "tli": 2,
+    "f": 0
+   },
+   "casas": {
+    "t2": 0,
+    "t3": 0,
+    "tl": 0,
+    "tli": 0,
+    "f": 1
+   },
+   "gaizka": {
+    "t2": 4,
+    "t3": 0,
+    "tl": 4,
+    "tli": 5,
+    "f": 0
+   },
+   "josu": {
+    "t2": 0,
+    "t3": 0,
+    "tl": 0,
+    "tli": 2,
+    "f": 0
+   },
+   "andres": {
+    "t2": 0,
+    "t3": 1,
+    "tl": 1,
+    "tli": 2,
+    "f": 1
+   },
+   "pani": {
+    "t2": 2,
+    "t3": 0,
+    "tl": 0,
+    "tli": 1,
+    "f": 2
+   },
+   "mitxel": {
+    "t2": 0,
+    "t3": 0,
+    "tl": 0,
+    "tli": 0,
+    "f": 2
+   },
+   "manute": {
+    "t2": 3,
+    "t3": 0,
+    "tl": 0,
+    "tli": 0,
+    "f": 2
+   },
+   "mikel-del-alamo": {
+    "t2": 0,
+    "t3": 1,
+    "tl": 0,
+    "tli": 0,
+    "f": 2
+   },
+   "gabri": {
+    "t2": 2,
+    "t3": 0,
+    "tl": 0,
+    "tli": 2,
+    "f": 2
+   },
+   "rueda": {
+    "t2": 0,
+    "t3": 0,
+    "tl": 0,
+    "tli": 0,
+    "f": 2
+   }
   }
  },
  "clasi": [
@@ -522,61 +601,61 @@ window.DATOS = {
   },
   {
    "equipo": "MENDEBALDEA",
-   "j": 4,
+   "j": 5,
    "g": 4,
-   "p": 0,
-   "tf": 267,
-   "tc": 207,
-   "pts": 8
+   "p": 1,
+   "tf": 338,
+   "tc": 288,
+   "pts": 9
   },
   {
    "equipo": "C.B. MAKOAK",
-   "j": 4,
-   "g": 2,
+   "j": 5,
+   "g": 3,
    "p": 2,
-   "tf": 251,
-   "tc": 210,
-   "pts": 6
+   "tf": 332,
+   "tc": 281,
+   "pts": 8
   },
   {
    "equipo": "ATZURRA SUGOIAK",
-   "j": 4,
-   "g": 2,
+   "j": 5,
+   "g": 3,
    "p": 2,
-   "tf": 225,
-   "tc": 228,
-   "pts": 6
-  },
-  {
-   "equipo": "KANGRETX OLD STARS",
-   "j": 4,
-   "g": 2,
-   "p": 2,
-   "tf": 215,
-   "tc": 232,
-   "pts": 6
+   "tf": 285,
+   "tc": 270,
+   "pts": 8
   },
   {
    "equipo": "CARMELITAS-BASABIDE",
-   "j": 5,
-   "g": 1,
+   "j": 6,
+   "g": 2,
    "p": 4,
-   "tf": 273,
-   "tc": 353,
-   "pts": 6
+   "tf": 365,
+   "tc": 414,
+   "pts": 8
+  },
+  {
+   "equipo": "KANGRETX OLD STARS",
+   "j": 5,
+   "g": 2,
+   "p": 3,
+   "tf": 257,
+   "tc": 292,
+   "pts": 7
   },
   {
    "equipo": "OCCIDENT ATELARI LAKUA BASKET",
-   "j": 4,
+   "j": 5,
    "g": 0,
-   "p": 4,
-   "tf": 168,
-   "tc": 245,
-   "pts": 4
+   "p": 5,
+   "tf": 229,
+   "tc": 337,
+   "pts": 5
   }
  ],
  "ajustes": {
-  "clasificacion_jornada": "5",
+  "clasificacion_jornada": "6",
   "web_federacion": "https://www.basketaraba.com/es/fab-online/calendario-y-resultados-federacion-alavesa-de-baloncesto?grupo=1003&seccion=2"
  },
  "noticias": [
@@ -813,24 +892,24 @@ window.DATOS = {
     {
      "local": "ATZURRA SUGOIAK",
      "visitante": "KANGRETX OLD STARS",
-     "pl": null,
-     "pv": null,
+     "pl": 60,
+     "pv": 42,
      "fecha": "2026-11-29",
      "hora": "16:00"
     },
     {
      "local": "MENDEBALDEA",
      "visitante": "C.B. MAKOAK",
-     "pl": null,
-     "pv": null,
+     "pl": 71,
+     "pv": 81,
      "fecha": "2026-11-29",
      "hora": "19:45"
     },
     {
      "local": "OCCIDENT ATELARI LAKUA BASKET",
      "visitante": "CARMELITAS-BASABIDE",
-     "pl": null,
-     "pv": null,
+     "pl": 61,
+     "pv": 92,
      "fecha": "2026-11-28",
      "hora": "16:00"
     }
