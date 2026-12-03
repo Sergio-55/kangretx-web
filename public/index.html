@@ -103,6 +103,15 @@ body.hide-bars header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-h,240px)
 .jg-stage canvas{display:block;width:100%;height:100%}
 .jg-hud{position:absolute;inset:10px 12px auto;display:flex;justify-content:space-between;font-family:var(--f-num);font-size:18px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none;letter-spacing:.04em}
 .jg-hud b{font-size:26px}
+.jg-l,.jg-c{display:flex;flex-direction:column;gap:2px}
+.jg-c{align-items:center;font-size:14px}
+.jg-mult{font-size:16px;font-weight:700;color:#FFD25E}
+.jg-clock{font-size:24px;font-weight:700;line-height:1;min-width:30px;text-align:center;background:rgba(14,8,7,.7);border-radius:6px;padding:2px 6px;color:#FFB37A}
+.jg-clock.warn{color:#ff5b4a;animation:jgpulse .5s ease-in-out infinite alternate}
+@keyframes jgpulse{to{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.jg-clock.warn{animation:none}}
+.jg-reglas summary{cursor:pointer;font-family:var(--f-num);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px;color:var(--muted)}
+.jg-reglas ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
 .jg-ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(26,14,12,.45);padding:16px;cursor:default}
 .jg-card{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;display:grid;gap:10px;text-align:center;width:min(300px,100%);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .jg-card strong{font-family:var(--f-num);font-size:28px;color:var(--brick);text-transform:uppercase;letter-spacing:.03em}

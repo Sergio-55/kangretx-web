@@ -1,11 +1,11 @@
 /* Triples del Cangrejo · minijuego del Kangretx Old Stars
-   La canasta se mueve; toca para tirar cuando pase por encima del balón.
-   Canasta limpia = 3 puntos, tocando aro = 2. Tres fallos y se acaba. */
+   Mantén pulsado para cargar la fuerza y suelta para tirar cuando la canasta pase encima del balón.
+   Variables: fuerza, posición de tiro, defensor, reloj de posesión, rachas, cuartos y balón dorado. */
 (function () {
   const API = "/api/ranking";
   const W = 360, H = 480;
-  const BALL_X = W / 2, BALL_Y = 405, HOOP_Y = 118;
-  const FLIGHT = 0.55, AFTER = 0.45;
+  const BALL_Y = 400, HOOP_Y = 118, DEF_Y = 262;
+  const FLIGHT = 0.6, AFTER = 0.5, CLOCK = 8, POR_CUARTO = 6;
   let G = null;
   const IMG = {};
   function cargarImg(src) { const im = new Image(); im.onload = () => { if (G) G.bg = null; }; im.src = src; return im; }
@@ -14,23 +14,47 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#A3241B";
   const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   function nuevoEstado() {
-    return { phase: "start", pts: 0, vidas: 3, cestas: 0, t: 0, hoopPh: Math.random() * 6.28, speed: 1.5, dir: 1, amp: 118,
-      ball: null, msgs: [], best: +(ls.get("kg_juego_best") || 0) };
+    return {
+      phase: "start", pts: 0, vidas: 3, cestas: 0, tiros: 0, racha: 0, mejorRacha: 0, cuarto: 1,
+      hoopPh: Math.random() * 6.28, speed: 1.4, dir: 1, amp: 115, flipIn: 2.5,
+      bx: W / 2, oro: false, clock: CLOCK,
+      charging: false, pow: 0, powT: 0,
+      def: { x: W / 2 + 60, dir: 1, v: 70 },
+      ball: null, msgs: [], best: +(ls.get("kg_juego_best") || 0),
+    };
   }
+  const mult = (s) => (s.racha >= 6 ? 3 : s.racha >= 3 ? 2 : 1);
+  const ventana = (s) => { const w = s.cuarto >= 3 ? 0.13 : 0.18; return [0.7 - w / 2, 0.7 + w / 2]; };
 
   function mount(root) {
     unmount();
     root.innerHTML = `
     <section class="juego" id="juego-root">
       <div><h2>Triples del Cangrejo</h2>
-        <p class="note">Toca la pista para tirar cuando la canasta pase justo encima del balón. Canasta limpia: 3 puntos. Tocando aro: 2. Al tercer fallo se acaba la partida.</p></div>
+        <p class="note">Mantén pulsado para cargar la fuerza y suelta en la zona verde cuando la canasta pase encima del balón. Tienes 8 segundos por tiro y 3 vidas.</p></div>
       <div class="jg-stage" id="jg-stage">
-        <canvas id="jg-canvas" width="${W}" height="${H}" aria-label="Minijuego: toca para tirar a canasta"></canvas>
-        <div class="jg-hud"><span><b id="jg-pts">0</b> pts</span><span id="jg-vidas" aria-label="Vidas">●●●</span></div>
+        <canvas id="jg-canvas" width="${W}" height="${H}" aria-label="Minijuego: mantén pulsado y suelta para tirar a canasta"></canvas>
+        <div class="jg-hud">
+          <span class="jg-l"><span><b id="jg-pts">0</b> pts</span><span class="jg-mult" id="jg-mult" hidden></span></span>
+          <span class="jg-c"><span id="jg-cuarto">1º C</span><span class="jg-clock" id="jg-clock">8</span></span>
+          <span id="jg-vidas" aria-label="Vidas">●●●</span>
+        </div>
         <div class="jg-ov" id="jg-ov"></div>
       </div>
+      <details class="card jg-reglas"><summary>Cómo se juega</summary>
+        <ul>
+          <li><b>Fuerza:</b> mantén pulsado y suelta con la barra en la zona verde. Corto es fallo; largo va al tablero y solo entra si estás bien alineado.</li>
+          <li><b>Puntería:</b> suelta cuando la canasta pase encima del balón. Limpia vale 3; tocando aro o con tablero, 2.</li>
+          <li><b>Posición:</b> después de cada canasta el balón cambia de sitio.</li>
+          <li><b>Racha:</b> 3 seguidas = ×2; 6 seguidas = ×3. Un fallo la corta.</li>
+          <li><b>Cuartos:</b> cada ${POR_CUARTO} canastas empieza un cuarto nuevo. En el 2º sale un defensor que tapona, en el 3º la zona verde se estrecha y en el 4º la canasta cambia de sentido sin avisar.</li>
+          <li><b>Reloj:</b> 8 segundos por tiro. Si se acaba, cuenta como fallo.</li>
+          <li><b>Balón dorado</b> (Japanese Head Spa): si lo metes, +5 puntos y recuperas una vida.</li>
+        </ul>
+      </details>
       <section class="card"><div class="row-between"><h2>Top 10</h2><span class="pill" id="jg-best"></span></div><ol class="jg-top" id="jg-top"><li class="note">Cargando ranking…</li></ol></section>
     </section>`;
     const cv = root.querySelector("#jg-canvas");
@@ -39,14 +63,25 @@
     escalar();
     G.onResize = () => escalar();
     addEventListener("resize", G.onResize);
-    G.onVis = () => { if (document.hidden) G.last = 0; };
+    G.onVis = () => { if (document.hidden) { G.last = 0; if (G.s.charging) soltar(); } };
     document.addEventListener("visibilitychange", G.onVis);
-    root.querySelector("#jg-stage").addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".jg-ov") && G.s.phase !== "play") return;
-      e.preventDefault(); tirar();
+    const stage = root.querySelector("#jg-stage");
+    stage.addEventListener("pointerdown", (e) => {
+      if (G.s.phase !== "play") return;
+      e.preventDefault(); cargar();
     });
-    G.onKey = (e) => { if ((e.code === "Space" || e.key === " ") && G.s.phase === "play" && !e.target.closest("input")) { e.preventDefault(); tirar(); } };
+    G.onUp = () => { if (G && G.s.charging) soltar(); };
+    addEventListener("pointerup", G.onUp);
+    addEventListener("pointercancel", G.onUp);
+    stage.addEventListener("contextmenu", (e) => e.preventDefault());
+    G.onKey = (e) => {
+      if (e.code !== "Space" || G.s.phase !== "play" || e.target.closest("input,button,summary")) return;
+      e.preventDefault();
+      if (e.type === "keydown" && !e.repeat) cargar();
+      if (e.type === "keyup") soltar();
+    };
     addEventListener("keydown", G.onKey);
+    addEventListener("keyup", G.onKey);
     overlay();
     pintarBest();
     cargarTop();
@@ -58,6 +93,9 @@
     cancelAnimationFrame(G.raf);
     removeEventListener("resize", G.onResize);
     removeEventListener("keydown", G.onKey);
+    removeEventListener("keyup", G.onKey);
+    removeEventListener("pointerup", G.onUp);
+    removeEventListener("pointercancel", G.onUp);
     document.removeEventListener("visibilitychange", G.onVis);
     G = null;
   }
@@ -76,43 +114,112 @@
     overlay(); hud();
   }
 
-  function tirar() {
+  function cargar() {
     const s = G.s;
-    if (s.phase !== "play" || s.ball) return;
-    s.ball = { t: 0, stage: "up", res: null };
+    if (s.phase !== "play" || s.ball || s.charging) return;
+    s.charging = true; s.powT = 0; s.pow = 0;
   }
 
-  function hoopX(s) { return W / 2 + s.amp * Math.sin(s.hoopPh); }
+  function soltar() {
+    const s = G.s;
+    if (!s.charging) return;
+    s.charging = false;
+    s.tiros++;
+    s.ball = { t: 0, stage: "up", pow: s.pow, res: null, checkedDef: false, blocked: false };
+  }
+
+  const hoopX = (s) => W / 2 + s.amp * Math.sin(s.hoopPh);
+  const msg = (s, txt, bad, big) => s.msgs.push({ txt, t: 0, bad, big });
+
+  function fallo(s, txt) {
+    s.vidas--; s.racha = 0;
+    msg(s, txt, true);
+  }
+
+  function nuevaPosesion(s) {
+    s.clock = CLOCK;
+    s.oro = Math.random() < 0.12 && s.cestas > 0;
+  }
 
   function update(dt) {
     const s = G.s;
-    s.t += dt;
+    // canasta
     s.hoopPh += s.speed * s.dir * dt;
-    s.msgs = s.msgs.filter((m) => (m.t += dt) < 0.9);
+    if (s.cuarto >= 4) { s.flipIn -= dt; if (s.flipIn <= 0) { s.dir *= -1; s.flipIn = 1.2 + Math.random() * 2; } }
+    // defensor
+    if (s.cuarto >= 2) {
+      const d = s.def; d.x += d.dir * d.v * dt;
+      if (d.x < 40) { d.x = 40; d.dir = 1; } else if (d.x > W - 40) { d.x = W - 40; d.dir = -1; }
+    }
+    // barra de fuerza (sube y baja)
+    if (s.charging) { s.powT += dt; const ph = (s.powT / 0.9) % 2; s.pow = ph < 1 ? ph : 2 - ph; }
+    // reloj de posesión
+    if (!s.ball) {
+      s.clock -= dt;
+      if (s.clock <= 0) {
+        s.charging = false; fallo(s, "¡Fin de posesión!");
+        hud(); nuevaPosesion(s);
+        if (s.vidas <= 0) terminar();
+      }
+    }
+    s.msgs = s.msgs.filter((m) => (m.t += dt) < (m.big ? 1.4 : 0.9));
+
     const b = s.ball;
     if (!b) return;
     b.t += dt;
-    if (b.stage === "up" && b.t >= FLIGHT) {
-      const dx = Math.abs(BALL_X - hoopX(s));
-      if (dx < 9) { b.res = 3; s.msgs.push({ txt: "¡LIMPIA! +3", t: 0 }); }
-      else if (dx < 25) { b.res = 2; s.msgs.push({ txt: "¡Dentro! +2", t: 0 }); }
-      else { b.res = 0; s.vidas--; s.msgs.push({ txt: ["¡Al aire!", "¡Air ball!", "Ladrillo", "¡Fuera!"][Math.floor(Math.random() * 4)], t: 0, bad: true }); }
-      if (b.res) {
-        s.pts += b.res; s.cestas++;
-        s.speed = Math.min(1.5 + s.cestas * 0.14, 5.2);
-        if (Math.random() < 0.35) s.dir *= -1;
-        s.amp = 92 + Math.random() * 40;
+    if (b.stage === "up") {
+      // tapón: el balón cruza la altura del defensor
+      const k = b.t / FLIGHT;
+      if (s.cuarto >= 2 && !b.checkedDef && k > 0.42) {
+        b.checkedDef = true;
+        if (Math.abs(s.bx - s.def.x) < 26) {
+          b.blocked = true; b.stage = "down"; b.t = 0; b.res = 0; b.hx = hoopX(s); b.side = s.bx < s.def.x ? -1 : 1;
+          fallo(s, "¡TAPÓN!"); hud(); return;
+        }
       }
-      b.hx = hoopX(s); b.stage = "down"; b.t = 0; hud();
+      if (b.t >= FLIGHT) resolver(s, b);
     } else if (b.stage === "down" && b.t >= AFTER) {
       s.ball = null;
-      if (s.vidas <= 0) terminar();
+      if (s.vidas <= 0) terminar(); else nuevaPosesion(s);
     }
+  }
+
+  function resolver(s, b) {
+    const [lo, hi] = ventana(s);
+    const dx = Math.abs(s.bx - hoopX(s));
+    let base = 0, txt = "", tipo = "";
+    if (b.pow < lo) { tipo = "corto"; }
+    else if (b.pow > hi) { tipo = "largo"; if (dx < 15) { base = 2; txt = "¡Con tablero! +2"; } }
+    else if (dx < 9) { base = 3; txt = "¡LIMPIA! +3"; }
+    else if (dx < 25) { base = 2; txt = "¡Dentro! +2"; }
+    b.tipo = tipo; b.res = base; b.hx = hoopX(s); b.stage = "down"; b.t = 0;
+    if (base) {
+      s.racha++; s.mejorRacha = Math.max(s.mejorRacha, s.racha);
+      const m = mult(s), ganados = base * m + (s.oro ? 5 : 0);
+      s.pts += ganados; s.cestas++;
+      msg(s, m > 1 ? `${txt.replace(/\+\d/, "")} +${base}×${m}` : txt);
+      if (s.racha === 3) msg(s, "¡EN RACHA! ×2", false, true);
+      if (s.racha === 6) msg(s, "¡ON FIRE! ×3", false, true);
+      if (s.oro) { s.vidas = Math.min(3, s.vidas + 1); msg(s, "Balón dorado: +5 y +1 vida", false, true); }
+      const q = Math.min(4, 1 + Math.floor(s.cestas / POR_CUARTO));
+      if (q > s.cuarto) {
+        s.cuarto = q;
+        msg(s, ["", "", "2º CUARTO · ¡Cuidado con el defensor!", "3º CUARTO · Zona verde más estrecha", "4º CUARTO · La canasta cambia de sentido"][q], false, true);
+        if (q >= 3) s.def.v = 105;
+      }
+      s.speed = Math.min(1.4 + s.cestas * 0.1, 4.6);
+      if (Math.random() < 0.35) s.dir *= -1;
+      s.amp = 92 + Math.random() * 40;
+      s.bx = clamp(W / 2 + (Math.random() * 2 - 1) * 105, 60, W - 60);
+    } else {
+      fallo(s, tipo === "corto" ? "¡Corto! Air ball" : tipo === "largo" ? "¡Largo! Rebota en el tablero" : ["¡Fuera!", "Ladrillo", "¡Al aro y fuera!"][Math.floor(Math.random() * 3)]);
+    }
+    hud();
   }
 
   function terminar() {
     const s = G.s;
-    s.phase = "over";
+    s.phase = "over"; s.charging = false;
     if (s.pts > s.best) { s.best = s.pts; ls.set("kg_juego_best", String(s.pts)); pintarBest(); }
     overlay();
   }
@@ -124,7 +231,15 @@
     G.last = ts;
     if (G.s.phase === "play") update(dt); else G.s.hoopPh += 0.9 * dt;
     draw();
+    if (G.s.phase === "play") reloj();
     G.raf = requestAnimationFrame(loop);
+  }
+
+  function reloj() {
+    const el = G.root.querySelector("#jg-clock"); if (!el) return;
+    const v = Math.max(0, Math.ceil(G.s.clock));
+    if (el.textContent !== String(v)) el.textContent = v;
+    el.classList.toggle("warn", G.s.clock <= 3 && !G.s.ball);
   }
 
   function draw() {
@@ -132,51 +247,102 @@
     if (!G.bg) G.bg = arena();
     c.drawImage(G.bg, 0, 0, W, H);
 
-    const hx = s.ball && s.ball.stage === "down" ? s.ball.hx : hoopX(s);
+    const b = s.ball;
+    const hx = b && b.stage === "down" ? b.hx : hoopX(s);
     // tablero
     c.fillStyle = "rgba(255,255,255,.92)"; c.strokeStyle = "#333"; c.lineWidth = 2;
     rr(c, hx - 52, HOOP_Y - 78, 104, 66, 6); c.fill(); c.stroke();
     c.strokeStyle = brick; c.lineWidth = 3; c.strokeRect(hx - 20, HOOP_Y - 48, 40, 30);
-    // red (detrás)
+    // red
     c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 1.5;
     for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(hx + i * 7.5, HOOP_Y); c.lineTo(hx + i * 4.5, HOOP_Y + 34); c.stroke(); }
     c.beginPath(); c.moveTo(hx - 18, HOOP_Y + 14); c.lineTo(hx + 18, HOOP_Y + 14); c.moveTo(hx - 14, HOOP_Y + 28); c.lineTo(hx + 14, HOOP_Y + 28); c.stroke();
 
-    // balón
-    const b = s.ball;
-    let bx = BALL_X, by = BALL_Y, br = 22, front = true;
+    // defensor (desde el 2º cuarto)
+    if (s.cuarto >= 2 && s.phase !== "start") cangrejo(c, s.def.x, DEF_Y, b && b.blocked && b.stage === "down");
+
+    // trayectoria del balón
+    let bx = s.bx, by = BALL_Y, br = 22, front = true;
     if (b && b.stage === "up") {
-      const k = b.t / FLIGHT, e = 1 - Math.pow(1 - k, 2.2);
-      by = BALL_Y + (HOOP_Y - 14 - BALL_Y) * e - Math.sin(k * Math.PI) * 30;
+      const k = b.t / FLIGHT;
+      const [lo, hi] = ventana(s);
+      const topY = b.pow < lo ? HOOP_Y + 70 + (lo - b.pow) * 260 : b.pow > hi ? HOOP_Y - 44 : HOOP_Y - 14;
+      const e = 1 - Math.pow(1 - k, 2.2);
+      by = BALL_Y + (topY - BALL_Y) * e - Math.sin(k * Math.PI) * 30;
       br = 22 - 9 * e; front = false;
     } else if (b && b.stage === "down") {
       const k = b.t / AFTER; br = 13; front = false;
-      if (b.res) { bx = BALL_X; by = HOOP_Y - 6 + 70 * k * k; }
-      else { const side = BALL_X < b.hx ? -1 : 1; bx = BALL_X + side * 60 * k; by = HOOP_Y - 14 + 120 * k * k - 40 * k; }
+      if (b.blocked) { bx = s.bx + b.side * 90 * k; by = DEF_Y - 10 + 160 * k * k - 60 * k; br = 16; }
+      else if (b.res) { bx = s.bx; by = HOOP_Y - 6 + 70 * k * k; }
+      else if (b.tipo === "corto") { bx = s.bx; by = HOOP_Y + 70 + 200 * k * k; br = 15; }
+      else { const side = s.bx < b.hx ? -1 : 1; bx = s.bx + side * 60 * k; by = HOOP_Y - 14 + 120 * k * k - 40 * k; }
     }
     // aro trasero
     c.strokeStyle = brick; c.lineWidth = 4;
     c.beginPath(); c.ellipse(hx, HOOP_Y, 25, 6, 0, Math.PI, 2 * Math.PI); c.stroke();
-    if (!front) bola(c, bx, by, br);
-    // aro delantero
+    if (!front) bola(c, bx, by, br, s.oro, mult(s) > 1);
     c.beginPath(); c.ellipse(hx, HOOP_Y, 25, 6, 0, 0, Math.PI); c.stroke();
     if (front) {
-      c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(BALL_X, BALL_Y + 24, 20, 5, 0, 0, 2 * Math.PI); c.fill();
-      bola(c, bx, by, br);
+      c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(s.bx, BALL_Y + 24, 20, 5, 0, 0, 2 * Math.PI); c.fill();
+      bola(c, bx, by, br, s.oro, mult(s) > 1);
     }
     // guía de tiro
     if (s.phase === "play" && !b) {
       c.setLineDash([4, 6]); c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(BALL_X, BALL_Y - 30); c.lineTo(BALL_X, HOOP_Y + 40); c.stroke(); c.setLineDash([]);
+      c.beginPath(); c.moveTo(s.bx, BALL_Y - 30); c.lineTo(s.bx, HOOP_Y + 40); c.stroke(); c.setLineDash([]);
     }
+    // barra de fuerza
+    if (s.phase === "play" && !b) barra(c, s);
     // mensajes
+    let fila = 0;
     for (const m of s.msgs) {
-      c.globalAlpha = 1 - m.t / 0.9;
-      c.font = "700 26px Oswald, 'Arial Narrow', sans-serif"; c.textAlign = "center";
-      c.lineWidth = 5; c.strokeStyle = "rgba(0,0,0,.35)"; c.strokeText(m.txt, W / 2, 230 - m.t * 40);
-      c.fillStyle = m.bad ? "#fff" : "#FFE08A"; c.fillText(m.txt, W / 2, 230 - m.t * 40);
-      c.globalAlpha = 1;
+      const life = m.big ? 1.4 : 0.9;
+      c.globalAlpha = 1 - m.t / life;
+      c.font = `700 ${m.big ? 21 : 26}px Oswald, 'Arial Narrow', sans-serif`; c.textAlign = "center";
+      const y = (m.big ? 300 : 225) - m.t * 30 + fila * 4;
+      c.lineWidth = 5; c.strokeStyle = "rgba(0,0,0,.4)"; c.strokeText(m.txt, W / 2, y);
+      c.fillStyle = m.bad ? "#fff" : m.big ? "#FFD25E" : "#FFE08A"; c.fillText(m.txt, W / 2, y);
+      c.globalAlpha = 1; fila++;
     }
+  }
+
+  function barra(c, s) {
+    const [lo, hi] = ventana(s), x = 32, y = 440, w = W - 64, h = 12;
+    c.fillStyle = "rgba(20,10,8,.55)"; rr(c, x - 3, y - 3, w + 6, h + 6, 8); c.fill();
+    c.fillStyle = "rgba(255,255,255,.25)"; c.fillRect(x, y, w, h);
+    c.fillStyle = "rgba(90,200,120,.9)"; c.fillRect(x + w * lo, y, w * (hi - lo), h);
+    c.fillStyle = "rgba(255,140,90,.55)"; c.fillRect(x + w * hi, y, w * (1 - hi), h);
+    c.font = "600 10px Oswald, 'Arial Narrow', sans-serif"; c.fillStyle = "#fff"; c.textAlign = "left";
+    c.fillText(s.charging ? "SUELTA EN LA ZONA VERDE" : "MANTÉN PULSADO PARA CARGAR", x, y - 7);
+    if (s.charging) {
+      const px = x + w * s.pow;
+      c.fillStyle = "#fff"; c.strokeStyle = "#1b0f0d"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(px, y - 4); c.lineTo(px - 6, y - 11); c.lineTo(px + 6, y - 11); c.closePath(); c.fill(); c.stroke();
+      c.fillRect(px - 1.5, y - 2, 3, h + 4);
+    }
+  }
+
+  function cangrejo(c, x, y, celebra) {
+    const rojo = "#C93B2C", oscuro = "#7E2A1F";
+    c.save(); c.translate(x, y);
+    c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.ellipse(0, 20, 26, 6, 0, 0, 2 * Math.PI); c.fill();
+    c.strokeStyle = oscuro; c.lineWidth = 3; c.lineCap = "round";
+    for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(sd * 12, 6 + i * 4); c.lineTo(sd * 24, 12 + i * 4); c.lineTo(sd * 28, 20 + i * 2); c.stroke(); }
+    // brazos arriba para taponar
+    for (const sd of [-1, 1]) {
+      c.beginPath(); c.moveTo(sd * 14, -2); c.lineTo(sd * 24, celebra ? -30 : -20); c.stroke();
+      c.fillStyle = rojo; c.beginPath(); c.ellipse(sd * 26, celebra ? -36 : -27, 8, 10, sd * 0.4, 0, 2 * Math.PI); c.fill();
+      c.strokeStyle = oscuro; c.lineWidth = 2; c.beginPath(); c.moveTo(sd * 26, celebra ? -44 : -35); c.lineTo(sd * 26, celebra ? -34 : -25); c.stroke(); c.lineWidth = 3;
+    }
+    c.fillStyle = rojo; c.beginPath(); c.ellipse(0, 4, 18, 13, 0, 0, 2 * Math.PI); c.fill();
+    c.strokeStyle = oscuro; c.lineWidth = 2; c.stroke();
+    for (const sd of [-1, 1]) {
+      c.strokeStyle = oscuro; c.beginPath(); c.moveTo(sd * 6, -6); c.lineTo(sd * 7, -14); c.stroke();
+      c.fillStyle = "#fff"; c.beginPath(); c.arc(sd * 7, -16, 4, 0, 2 * Math.PI); c.fill();
+      c.fillStyle = "#111"; c.beginPath(); c.arc(sd * 7 + 1, -16, 2, 0, 2 * Math.PI); c.fill();
+    }
+    c.fillStyle = "#F6EBDD"; c.font = "700 8px Oswald, 'Arial Narrow', sans-serif"; c.textAlign = "center"; c.fillText("DEF", 0, 8);
+    c.restore();
   }
 
   /* Kangretx Arena: grada, marcador LED, parqué con la zona pintada y el escudo en el círculo central.
@@ -206,7 +372,7 @@
     }
     // pancartas en la grada
     c.save(); c.font = "700 9px Oswald, 'Arial Narrow', sans-serif"; c.textAlign = "center";
-    [[132, 33, "AÚPA KANGRETX"], [236, 20, "OLD STARS 4EVER"]].forEach(([x, y, t]) => {
+    [[100, 48, "AÚPA KANGRETX"], [262, 48, "OLD STARS 4EVER"]].forEach(([x, y, t]) => {
       c.fillStyle = cream; c.fillRect(x - 36, y - 8, 72, 13);
       c.fillStyle = brick; c.fillText(t, x, y + 2);
     });
@@ -280,11 +446,17 @@
     return off;
   }
 
-  function bola(c, x, y, r) {
+  function bola(c, x, y, r, oro, fuego) {
+    if (fuego) {
+      const gl = c.createRadialGradient(x, y, r * 0.6, x, y + r * 0.6, r * 2.4);
+      gl.addColorStop(0, "rgba(255,170,40,.75)"); gl.addColorStop(1, "rgba(255,60,0,0)");
+      c.fillStyle = gl; c.beginPath(); c.arc(x, y + r * 0.6, r * 2.4, 0, 2 * Math.PI); c.fill();
+    }
     const g = c.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.2, x, y, r);
-    g.addColorStop(0, "#F7A25A"); g.addColorStop(1, "#C8551B");
+    if (oro) { g.addColorStop(0, "#FFF2B0"); g.addColorStop(1, "#C9961E"); }
+    else { g.addColorStop(0, "#F7A25A"); g.addColorStop(1, "#C8551B"); }
     c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fill();
-    c.strokeStyle = "rgba(40,15,5,.85)"; c.lineWidth = Math.max(1.2, r / 10);
+    c.strokeStyle = oro ? "rgba(90,60,5,.85)" : "rgba(40,15,5,.85)"; c.lineWidth = Math.max(1.2, r / 10);
     c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.stroke();
     c.beginPath(); c.moveTo(x - r, y); c.lineTo(x + r, y); c.moveTo(x, y - r); c.lineTo(x, y + r); c.stroke();
     c.beginPath(); c.arc(x - r * 1.25, y, r * 0.95, -0.75, 0.75); c.stroke();
@@ -292,11 +464,16 @@
   }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
+
   /* ---------- interfaz ---------- */
   function hud() {
     if (!G) return;
-    G.root.querySelector("#jg-pts").textContent = G.s.pts;
-    G.root.querySelector("#jg-vidas").textContent = "●".repeat(Math.max(0, G.s.vidas)) + "○".repeat(3 - Math.max(0, G.s.vidas));
+    const s = G.s, m = mult(s);
+    G.root.querySelector("#jg-pts").textContent = s.pts;
+    G.root.querySelector("#jg-vidas").textContent = "●".repeat(Math.max(0, s.vidas)) + "○".repeat(3 - Math.max(0, s.vidas));
+    G.root.querySelector("#jg-cuarto").textContent = `${s.cuarto}º C`;
+    const me = G.root.querySelector("#jg-mult");
+    me.hidden = m < 2; me.textContent = `×${m}`;
   }
   function pintarBest() {
     const el = G?.root.querySelector("#jg-best");
@@ -308,11 +485,16 @@
     if (s.phase === "play") { ov.hidden = true; ov.innerHTML = ""; return; }
     ov.hidden = false;
     if (s.phase === "start") {
-      ov.innerHTML = `<div class="jg-card"><strong>¿Cuántos triples metes?</strong><p>La canasta se mueve. Toca la pista para tirar.</p><button class="btn" type="button" data-jg="play">Jugar</button></div>`;
+      ov.innerHTML = `<div class="jg-card"><strong>Kangretx Arena</strong>
+        <p><b>Mantén pulsado</b> para cargar la fuerza y <b>suelta en verde</b> cuando la canasta pase encima del balón.</p>
+        <p>Rachas, defensor, reloj de 8 s y balón dorado. Más abajo tienes todas las reglas.</p>
+        <button class="btn" type="button" data-jg="play">Jugar</button></div>`;
     } else {
       const nombre = ls.get("kg_juego_nombre") || "";
+      const pct = s.tiros ? Math.round((s.cestas / s.tiros) * 100) : 0;
       ov.innerHTML = `<div class="jg-card">
-        <strong>${s.pts} puntos</strong><p>${s.cestas} canastas${s.pts && s.pts >= s.best ? " · ¡nuevo récord personal!" : ""}</p>
+        <strong>${s.pts} puntos</strong>
+        <p>${s.cestas} canastas de ${s.tiros} tiros (${pct}%) · mejor racha ${s.mejorRacha} · llegaste al ${s.cuarto}º cuarto${s.pts && s.pts >= s.best ? "<br>¡Nuevo récord personal!" : ""}</p>
         ${s.pts > 0 ? `<form class="jg-form" id="jg-form">
           <label>Tu nombre para el ranking<input id="jg-nombre" maxlength="20" autocomplete="nickname" value="${esc(nombre)}" placeholder="Ej.: Magoo" required></label>
           <button class="btn" type="submit">Guardar en el ranking</button>
@@ -360,6 +542,7 @@
       ? G.top.map((x, i) => `<li class="${x.nombre.toLowerCase() === mine ? "me" : ""}"><span class="pos">${i + 1}</span><span class="nm">${esc(x.nombre)}</span><span class="pt">${x.puntos}</span></li>`).join("")
       : `<li class="note">Nadie ha puntuado todavía. ¡Estrena el ranking!</li>`;
   }
+
 
   window.KJuego = { mount, unmount, mounted: () => !!G };
 })();
