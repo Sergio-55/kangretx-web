@@ -7,6 +7,9 @@
   const BALL_X = W / 2, BALL_Y = 405, HOOP_Y = 118;
   const FLIGHT = 0.55, AFTER = 0.45;
   let G = null;
+  const IMG = {};
+  function cargarImg(src) { const im = new Image(); im.onload = () => { if (G) G.bg = null; }; im.src = src; return im; }
+  const listo = (im) => im && im.complete && im.naturalWidth > 0;
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#A3241B";
@@ -31,6 +34,7 @@
       <section class="card"><div class="row-between"><h2>Top 10</h2><span class="pill" id="jg-best"></span></div><ol class="jg-top" id="jg-top"><li class="note">Cargando ranking…</li></ol></section>
     </section>`;
     const cv = root.querySelector("#jg-canvas");
+    if (!IMG.logo) { IMG.logo = cargarImg("logo.png"); IMG.spa = cargarImg("patrocinador.png"); }
     G = { root, cv, ctx: cv.getContext("2d"), s: nuevoEstado(), raf: 0, last: 0, top: [], mine: null };
     escalar();
     G.onResize = () => escalar();
@@ -62,6 +66,7 @@
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     G.cv.width = W * dpr; G.cv.height = H * dpr;
     G.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    G.dpr = dpr; G.bg = null;
   }
 
   /* ---------- lógica ---------- */
@@ -124,18 +129,8 @@
 
   function draw() {
     const c = G.ctx, s = G.s, brick = css("--brick");
-    // parqué
-    const g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#d9a066"); g.addColorStop(1, "#b97a43");
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
-    c.strokeStyle = "rgba(90,45,15,.12)"; c.lineWidth = 1;
-    for (let x = 0; x < W; x += 24) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
-    // zona y línea de tiro libre
-    c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 3;
-    c.strokeRect(W / 2 - 70, 0, 140, 300);
-    c.beginPath(); c.arc(W / 2, 300, 70, 0, Math.PI); c.stroke();
-    c.beginPath(); c.arc(W / 2, 40, 175, 0.12 * Math.PI, 0.88 * Math.PI); c.stroke();
-    c.fillStyle = "rgba(163,36,27,.18)"; c.fillRect(W / 2 - 70, 0, 140, 300);
+    if (!G.bg) G.bg = arena();
+    c.drawImage(G.bg, 0, 0, W, H);
 
     const hx = s.ball && s.ball.stage === "down" ? s.ball.hx : hoopX(s);
     // tablero
@@ -182,6 +177,107 @@
       c.fillStyle = m.bad ? "#fff" : "#FFE08A"; c.fillText(m.txt, W / 2, 230 - m.t * 40);
       c.globalAlpha = 1;
     }
+  }
+
+  /* Kangretx Arena: grada, marcador LED, parqué con la zona pintada y el escudo en el círculo central.
+     Se dibuja una vez en un lienzo aparte y se reutiliza en cada fotograma. */
+  function arena() {
+    const dpr = G.dpr || 1, off = document.createElement("canvas");
+    off.width = W * dpr; off.height = H * dpr;
+    const c = off.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const brick = css("--brick"), cream = "#F6EBDD";
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+    // grada con público
+    const STANDS = 62;
+    const gs = c.createLinearGradient(0, 0, 0, STANDS);
+    gs.addColorStop(0, "#1b0f0d"); gs.addColorStop(1, "#3a1714");
+    c.fillStyle = gs; c.fillRect(0, 0, W, STANDS);
+    const ropa = ["#A3241B", "#F6EBDD", "#7E2A1F", "#D8C3A0", "#2B1612", "#C93B2C", "#5b3a32"];
+    for (let fila = 0; fila < 4; fila++) {
+      const y = 12 + fila * 13;
+      for (let x = 4 + (fila % 2) * 6; x < W; x += 12) {
+        if (rnd() < 0.12) continue;
+        c.fillStyle = ropa[Math.floor(rnd() * ropa.length)];
+        c.beginPath(); c.arc(x, y + 6, 5, Math.PI, 0); c.fill();
+        c.fillStyle = ["#e8b98f", "#c98d63", "#8d5a3b", "#f2cfae"][Math.floor(rnd() * 4)];
+        c.beginPath(); c.arc(x, y, 3.2, 0, 2 * Math.PI); c.fill();
+      }
+    }
+    // pancartas en la grada
+    c.save(); c.font = "700 9px Oswald, 'Arial Narrow', sans-serif"; c.textAlign = "center";
+    [[132, 33, "AÚPA KANGRETX"], [236, 20, "OLD STARS 4EVER"]].forEach(([x, y, t]) => {
+      c.fillStyle = cream; c.fillRect(x - 36, y - 8, 72, 13);
+      c.fillStyle = brick; c.fillText(t, x, y + 2);
+    });
+    c.restore();
+
+    // marcador LED
+    c.fillStyle = "#0e0807"; c.fillRect(0, STANDS, W, 18);
+    c.fillStyle = brick; c.fillRect(0, STANDS, W, 2); c.fillRect(0, STANDS + 16, W, 2);
+    c.save(); c.font = "600 10px Oswald, 'Arial Narrow', sans-serif"; c.textBaseline = "middle";
+    const led = "KANGRETX ARENA  ·  JAPANESE HEAD SPA  ·  OLD STARS  ·  ";
+    let x = -20; c.fillStyle = "#FFB37A";
+    while (x < W) { c.fillText(led, x, STANDS + 9); x += c.measureText(led).width; }
+    c.restore();
+
+    // parqué
+    const FL = STANDS + 18;
+    const tablas = ["#d6a067", "#cf9860", "#dba66d", "#c99159", "#d39c63"];
+    for (let px = 0, i = 0; px < W; px += 20, i++) {
+      c.fillStyle = tablas[i % tablas.length]; c.fillRect(px, FL, 20, H - FL);
+      c.fillStyle = "rgba(90,45,15,.10)";
+      for (let py = FL + (i * 37) % 90; py < H; py += 90) c.fillRect(px, py, 20, 1);
+    }
+    c.fillStyle = "rgba(90,45,15,.16)";
+    for (let px = 20; px < W; px += 20) c.fillRect(px, FL, 1, H - FL);
+    // focos
+    [[70, FL], [W - 70, FL], [W / 2, FL + 40]].forEach(([fx, fy]) => {
+      const gl = c.createRadialGradient(fx, fy, 0, fx, fy, 220);
+      gl.addColorStop(0, "rgba(255,240,210,.28)"); gl.addColorStop(1, "rgba(255,240,210,0)");
+      c.fillStyle = gl; c.fillRect(0, FL, W, H - FL);
+    });
+
+    // zona pintada y líneas
+    c.fillStyle = "rgba(163,36,27,.82)"; c.fillRect(W / 2 - 70, FL, 140, 300 - FL);
+    c.beginPath(); c.arc(W / 2, 300, 70, 0, Math.PI); c.fillStyle = "rgba(163,36,27,.25)"; c.fill();
+    c.strokeStyle = cream; c.lineWidth = 3;
+    c.strokeRect(W / 2 - 70, FL, 140, 300 - FL);
+    c.beginPath(); c.arc(W / 2, 300, 70, 0, Math.PI); c.stroke();
+    c.setLineDash([9, 8]); c.beginPath(); c.arc(W / 2, 300, 70, Math.PI, 2 * Math.PI); c.stroke(); c.setLineDash([]);
+    c.beginPath(); c.moveTo(0, FL + 1.5); c.lineTo(W, FL + 1.5); c.stroke();
+    c.beginPath(); c.arc(W / 2, FL, 205, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke();
+    // texto en la zona
+    c.save(); c.translate(W / 2, 255); c.fillStyle = "rgba(246,235,221,.85)";
+    c.font = "700 15px Oswald, 'Arial Narrow', sans-serif"; c.textAlign = "center"; c.fillText("KANGRETX", 0, 0);
+    c.restore();
+
+    // círculo central con el escudo
+    const CY = H + 30;
+    c.beginPath(); c.arc(W / 2, CY, 96, Math.PI, 2 * Math.PI); c.fillStyle = "rgba(163,36,27,.16)"; c.fill();
+    c.strokeStyle = cream; c.lineWidth = 3; c.stroke();
+    c.beginPath(); c.arc(W / 2, CY, 30, Math.PI, 2 * Math.PI); c.stroke();
+    if (listo(IMG.logo)) {
+      c.save(); c.globalAlpha = 0.22;
+      const lw = 150, lh = lw * IMG.logo.naturalHeight / IMG.logo.naturalWidth;
+      c.beginPath(); c.arc(W / 2, CY, 94, Math.PI, 2 * Math.PI); c.clip();
+      c.drawImage(IMG.logo, W / 2 - lw / 2, CY - lh + 4, lw, lh); c.restore();
+    }
+    // rótulo del pabellón en la banda
+    c.save(); c.translate(16, (FL + H) / 2 + 20); c.rotate(-Math.PI / 2);
+    c.font = "700 13px Oswald, 'Arial Narrow', sans-serif"; c.textAlign = "center"; c.fillStyle = "rgba(126,42,31,.55)";
+    c.fillText("KANGRETX ARENA", 0, 0); c.restore();
+    c.save(); c.translate(W - 16, (FL + H) / 2 + 20); c.rotate(Math.PI / 2);
+    c.font = "700 13px Oswald, 'Arial Narrow', sans-serif"; c.textAlign = "center"; c.fillStyle = "rgba(126,42,31,.55)";
+    c.fillText("KANGRETX ARENA", 0, 0); c.restore();
+    // patrocinador en el parqué
+    if (listo(IMG.spa)) {
+      c.save(); c.globalAlpha = 0.5;
+      const sw = 70, sh = sw * IMG.spa.naturalHeight / IMG.spa.naturalWidth;
+      c.drawImage(IMG.spa, W - sw - 26, H - sh - 18, sw, sh);
+      c.drawImage(IMG.spa, 26, H - sh - 18, sw, sh); c.restore();
+    }
+    return off;
   }
 
   function bola(c, x, y, r) {
