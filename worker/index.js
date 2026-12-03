@@ -1,6 +1,8 @@
 // Worker de la web del Kangretx Old Stars.
-// Sirve la web (carpeta public/) y la API de asistencia (/api/asistencia, /api/acceso).
+// Sirve la web (carpeta public/), la API de asistencia (/api/asistencia, /api/acceso)
+// y el ranking del minijuego (/api/ranking).
 import { listar, guardar, acceso, json } from "../lib/asistencia.js";
+import { verRanking, guardarPuntuacion } from "../lib/ranking.js";
 
 export default {
   async fetch(request, env) {
@@ -13,6 +15,11 @@ export default {
     }
     if (pathname === "/api/acceso") {
       if (request.method === "POST") return acceso(ctx);
+      return json({ ok: false, error: "Método no permitido" }, 405);
+    }
+    if (pathname === "/api/ranking") {
+      if (request.method === "GET") return verRanking(ctx);
+      if (request.method === "POST") return guardarPuntuacion(ctx);
       return json({ ok: false, error: "Método no permitido" }, 405);
     }
     return env.ASSETS.fetch(request);

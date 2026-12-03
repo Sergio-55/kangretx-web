@@ -65,7 +65,7 @@ nav.tabs a[aria-current="page"]{color:var(--on-brick);background:var(--brick)}
 nav.tabs svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a.dot::after{content:"";position:absolute;top:6px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--duda);box-shadow:0 0 0 2px var(--bg)}
 @media (max-width:719px){
-  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(6,1fr);gap:0;
     padding:6px max(4px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));
     background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(43,22,18,.08)}
   nav.tabs a{flex-direction:column;gap:3px;padding:6px 2px;border-radius:12px;font-size:11.5px;letter-spacing:.03em;min-height:52px;justify-content:center}
@@ -97,6 +97,27 @@ body.hide-bars header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-h,240px)
 .jr.us{background:var(--panel);box-shadow:inset 4px 0 0 var(--brick)}
 .jr.us .jr-t{color:var(--ink)}
 .jr.us .jr-t.win{color:var(--brick)}
+/* Minijuego */
+.juego{display:grid;gap:16px}
+.jg-stage{position:relative;width:100%;max-width:440px;justify-self:center;aspect-ratio:3/4;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(43,22,18,.18);touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.jg-stage canvas{display:block;width:100%;height:100%}
+.jg-hud{position:absolute;inset:10px 12px auto;display:flex;justify-content:space-between;font-family:var(--f-num);font-size:18px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none;letter-spacing:.04em}
+.jg-hud b{font-size:26px}
+.jg-ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(26,14,12,.45);padding:16px;cursor:default}
+.jg-card{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;display:grid;gap:10px;text-align:center;width:min(300px,100%);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.jg-card strong{font-family:var(--f-num);font-size:28px;color:var(--brick);text-transform:uppercase;letter-spacing:.03em}
+.jg-card p{margin:0;color:var(--muted)}
+.jg-form{display:grid;gap:8px;text-align:left}
+.jg-saved{color:var(--si)!important;font-weight:600}
+.jg-err{color:var(--no)!important;font-size:14px}
+.jg-top{list-style:none;margin:0;padding:0;display:grid}
+.jg-top li{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;padding:9px 6px;border-top:1px solid var(--line)}
+.jg-top li:first-child{border-top:0}
+.jg-top .pos{font-family:var(--f-num);font-weight:700;color:var(--muted);text-align:center}
+.jg-top li:nth-child(1) .pos{color:#C9A227}.jg-top li:nth-child(2) .pos{color:#9AA3AD}.jg-top li:nth-child(3) .pos{color:#B0703F}
+.jg-top .nm{min-width:0;overflow-wrap:anywhere;font-weight:500}
+.jg-top .pt{font-family:var(--f-num);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.jg-top li.me{background:var(--panel);box-shadow:inset 4px 0 0 var(--brick)}
 .subnav{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:12px;justify-self:start;max-width:100%;overflow-x:auto;scrollbar-width:none}
 @media (max-width:420px){.subnav{justify-self:stretch}.subnav a{flex:1 1 auto;text-align:center;padding:8px 8px;font-size:14px}}
 .subnav a{font:600 15px var(--f-body);padding:8px 14px;border-radius:9px;color:var(--muted);text-decoration:none;white-space:nowrap}
@@ -247,6 +268,7 @@ a.ext{color:var(--brick-2);font-weight:600}
       <a href="#calendario" data-group="partidos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2"/></svg><span>Partidos</span></a>
       <a href="#asistencia" data-group="asistencia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/></svg><span>Asistencia</span></a>
       <a href="#estadisticas" data-group="equipo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2"/><circle cx="16.8" cy="9.6" r="2.5"/><path d="M15.8 14.4c2.5-.3 4.4 1.4 4.8 5"/></svg><span>Equipo</span></a>
+      <a href="#juego" data-group="juego"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.2" cy="11.3" r="1.1"/><circle cx="17.8" cy="13.8" r="1.1"/></svg><span>Juego</span></a>
     </nav>
   </div>
 </header>
@@ -256,12 +278,13 @@ a.ext{color:var(--brick-2);font-weight:600}
 <div class="toast" id="toast" hidden></div>
 
 <script src="datos.js"></script>
+<script src="juego.js"></script>
 <script>
 const TEAM = "Kangretx Old Stars";
 const CLASI_URL = "https://www.basketaraba.com/es/fab-online/clasificaciones-federacion-alavesa-de-baloncesto?grupo=1003&seccion=0";
 const S = {loaded:false, error:false, partidos:[], jugadores:[], asis:{}, stats:{}, clasi:[], ajustes:{}, hoy:null,
   me:null, sel:null, statView:"partido", statSel:null, statSort:"pts", pending:0};
-const tabs = ["proximo","noticias","calendario","jornadas","clasificacion","estadisticas","asistencia","plantilla"];
+const tabs = ["proximo","noticias","calendario","jornadas","clasificacion","estadisticas","asistencia","plantilla","juego"];
 S.auth=null;
 try{ S.auth = JSON.parse(localStorage.getItem("kg_auth")||"null"); }catch(e){}
 S.me = S.auth?.jugador || null;
@@ -277,7 +300,7 @@ const fmt1 = n => (Math.round(n*10)/10).toLocaleString("es-ES",{minimumFractionD
 const isUs = n => /kangretx/i.test(n||"");
 
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,2600); }
-const GROUPS={inicio:["proximo"],noticias:["noticias"],partidos:["calendario","jornadas","clasificacion"],asistencia:["asistencia"],equipo:["estadisticas","plantilla"]};
+const GROUPS={inicio:["proximo"],noticias:["noticias"],partidos:["calendario","jornadas","clasificacion"],asistencia:["asistencia"],equipo:["estadisticas","plantilla"],juego:["juego"]};
 const SUBLABEL={calendario:"Kangretx",jornadas:"Jornadas",clasificacion:"Clasificación",estadisticas:"Estadísticas",plantilla:"Plantilla"};
 const groupOf=t=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(t));
 const lastSub={};
@@ -509,6 +532,8 @@ function render(){
     a.setAttribute("href","#"+(lastSub[k]||GROUPS[k][0]));
     if(k===grp) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
     a.classList.toggle("dot", k==="asistencia" && pend); });
+  if(t==="juego"){ if(!(window.KJuego&&KJuego.mounted())){ $("#app").innerHTML=""; if(window.KJuego) KJuego.mount($("#app")); else $("#app").innerHTML=`<div class="card empty"><strong>Cargando el juego…</strong></div>`; } return; }
+  if(window.KJuego) KJuego.unmount();
   const keep={}; document.querySelectorAll("#app input[id]").forEach(el=>keep[el.id]=el.value); const fid=document.activeElement?.id;
   $("#app").innerHTML=subnav(t)+({proximo:vProximo,noticias:vNoticias,calendario:vCalendario,jornadas:vJornadas,clasificacion:vClasificacion,estadisticas:vEstadisticas,asistencia:vAsistencia,plantilla:vPlantilla})[t]();
   for(const [id,v] of Object.entries(keep)){ const el=document.getElementById(id); if(el) el.value=v; }
