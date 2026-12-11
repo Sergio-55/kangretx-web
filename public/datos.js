@@ -779,6 +779,7 @@ window.DATOS = {
     "Los números invitan al optimismo, aunque con la boca pequeña. Lakua ha perdido sus cinco partidos y ha encajado 92 puntos contra Carmelitas, el mismo Carmelitas al que el Kangretx ganó en la primera jornada (65–61). La propiedad transitiva del baloncesto dice que deberíamos ganar de unos 35. La experiencia dice que mejor no fiarse.",
     "El equipo llega con dos derrotas seguidas (Mendebaldea y Atzurra) y con ganas de cortar la racha antes de Navidad. Magoo (59 puntos en la temporada) y Casas (44, con 10 triples) son los que más han anotado. El cuerpo técnico pide lo de siempre: rebote, defensa y llegar desayunados.",
     "Un aviso para el vestuario: una derrota dejaría a Lakua a un solo punto y con el average particular a su favor. Y ya hay quien dice que, en 4ª categoría, los partidos se juegan en el patio de un colegio y el balón lo pone el que pierda.",
+    "Antes del partido, toca calentar en la mesa. Hoy viernes se celebra la cena del club Kangretx Araba, que reúne a las tres familias de la casa: el Kangretx Old Stars, el Kangretx Legends y el Kangretx Fem. Habrá amigo invisible de gorros, así que se esperan gorros de lana, de Papá Noel, de chef y alguno que todavía no sabemos ni cómo describir. El cuerpo técnico recuerda que el domingo hay partido: el gorro puede quedarse puesto, la resaca no (Pani, va por ti).",
     "¡Aúpa Kangretx!"
    ]
   }
