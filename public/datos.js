@@ -1,7 +1,7 @@
 // Datos de la web del Kangretx Old Stars.
 // Para actualizar: cambia estos datos y vuelve a subir la carpeta a Netlify.
 window.DATOS = {
- "actualizado": "2026-11-30",
+ "actualizado": "2026-12-11",
  "partidos": [
   {
    "id": "j01",
@@ -86,10 +86,10 @@ window.DATOS = {
    "descanso": false,
    "ellos": null,
    "fecha": "2026-12-13",
-   "hora": "",
+   "hora": "17:00",
    "jornada": 7,
    "local": true,
-   "lugar": "",
+   "lugar": "Polideportivo Ibaiondo (módulo 1) · Landaberde, Vitoria",
    "nos": null,
    "notas": "",
    "rival": "OCCIDENT ATELARI LAKUA BASKET"
@@ -766,6 +766,21 @@ window.DATOS = {
     "Con esta derrota el Kangretx cae al sexto puesto con 7 puntos. Toca descansar: el fin de semana que viene no hay liga por el puente, y la próxima cita es la jornada 7, el 13 de diciembre en casa ante Occident Atelari Lakua Basket.",
     "No está el horno para panes, mejor si nos dedicamos al PC Basket con el Jaén Paraíso."
    ]
+  },
+  {
+   "id": "previa-lakua-cuarta",
+   "fecha": "2026-12-11",
+   "seccion": "Previa",
+   "titular": "Duelo en el sótano: el Kangretx y Lakua se juegan una plaza en 4ª categoría",
+   "entradilla": "Sexto contra séptimo. Domingo 13 a las 17:00 en Ibaiondo (módulo 1). El que pierda, según fuentes del vestuario, baja a una categoría que todavía no existe.",
+   "cuerpo": [
+    "Que nadie se asuste, pero el partido de este domingo es de los que marcan una temporada. El Kangretx Old Stars (6º, 2 victorias y 3 derrotas) recibe a Occident Atelari Lakua Basket (7º, todavía sin ganar) en el duelo de los dos últimos de la tabla. En juego, una plaza en la 4ª categoría. Que no existe, pero eso a nosotros no nos va a parar.",
+    "La cita es el domingo 13 de diciembre a las 17:00 en el Polideportivo Ibaiondo, módulo 1 (Landaberde). Jugamos como locales, así que se espera a la grada en pleno: familias, sobrinos y algún cuñado que viene solo por ver el minijuego en el móvil.",
+    "Los números invitan al optimismo, aunque con la boca pequeña. Lakua ha perdido sus cinco partidos y ha encajado 92 puntos contra Carmelitas, el mismo Carmelitas al que el Kangretx ganó en la primera jornada (65–61). La propiedad transitiva del baloncesto dice que deberíamos ganar de unos 35. La experiencia dice que mejor no fiarse.",
+    "El equipo llega con dos derrotas seguidas (Mendebaldea y Atzurra) y con ganas de cortar la racha antes de Navidad. Magoo (59 puntos en la temporada) y Casas (44, con 10 triples) son los que más han anotado. El cuerpo técnico pide lo de siempre: rebote, defensa y llegar desayunados.",
+    "Un aviso para el vestuario: una derrota dejaría a Lakua a un solo punto y con el average particular a su favor. Y ya hay quien dice que, en 4ª categoría, los partidos se juegan en el patio de un colegio y el balón lo pone el que pierda.",
+    "¡Aúpa Kangretx!"
+   ]
   }
  ],
  "grupo": [
@@ -940,19 +955,25 @@ window.DATOS = {
      "local": "BAIGENE CORAZONISTAS",
      "visitante": "MENDEBALDEA",
      "pl": null,
-     "pv": null
+     "pv": null,
+     "fecha": "2026-12-12",
+     "hora": "20:00"
     },
     {
      "local": "C.B. MAKOAK",
      "visitante": "ATZURRA SUGOIAK",
      "pl": null,
-     "pv": null
+     "pv": null,
+     "fecha": "2026-12-13",
+     "hora": "12:30"
     },
     {
      "local": "KANGRETX OLD STARS",
      "visitante": "OCCIDENT ATELARI LAKUA BASKET",
      "pl": null,
-     "pv": null
+     "pv": null,
+     "fecha": "2026-12-13",
+     "hora": "17:00"
     }
    ]
   },
