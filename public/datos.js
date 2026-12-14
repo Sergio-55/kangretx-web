@@ -1,7 +1,7 @@
 // Datos de la web del Kangretx Old Stars.
 // Para actualizar: cambia estos datos y vuelve a subir la carpeta a Netlify.
 window.DATOS = {
- "actualizado": "2026-12-11",
+ "actualizado": "2026-12-14",
  "partidos": [
   {
    "id": "j01",
@@ -84,13 +84,13 @@ window.DATOS = {
   {
    "id": "j07",
    "descanso": false,
-   "ellos": null,
+   "ellos": 57,
    "fecha": "2026-12-13",
    "hora": "17:00",
    "jornada": 7,
    "local": true,
    "lugar": "Polideportivo Ibaiondo (módulo 1) · Landaberde, Vitoria",
-   "nos": null,
+   "nos": 61,
    "notas": "",
    "rival": "OCCIDENT ATELARI LAKUA BASKET"
   },
@@ -587,44 +587,118 @@ window.DATOS = {
     "tli": 0,
     "f": 2
    }
+  },
+  "j07": {
+   "magoo": {
+    "t2": 9,
+    "t3": 1,
+    "tl": 0,
+    "tli": 1,
+    "f": 0
+   },
+   "casas": {
+    "t2": 2,
+    "t3": 0,
+    "tl": 0,
+    "tli": 1,
+    "f": 2
+   },
+   "gaizka": {
+    "t2": 4,
+    "t3": 0,
+    "tl": 5,
+    "tli": 6,
+    "f": 0
+   },
+   "pani": {
+    "t2": 2,
+    "t3": 0,
+    "tl": 2,
+    "tli": 2,
+    "f": 2
+   },
+   "manute": {
+    "t2": 2,
+    "t3": 0,
+    "tl": 0,
+    "tli": 0,
+    "f": 4
+   },
+   "gabri": {
+    "t2": 1,
+    "t3": 1,
+    "tl": 0,
+    "tli": 0,
+    "f": 2
+   },
+   "mikel-del-alamo": {
+    "t2": 0,
+    "t3": 1,
+    "tl": 1,
+    "tli": 2,
+    "f": 2
+   },
+   "mario": {
+    "t2": 0,
+    "t3": 0,
+    "tl": 2,
+    "tli": 4,
+    "f": 1
+   },
+   "rueda": {
+    "t2": 1,
+    "t3": 0,
+    "tl": 0,
+    "tli": 0,
+    "f": 2
+   }
   }
  },
  "clasi": [
   {
    "equipo": "BAIGENE CORAZONISTAS",
-   "j": 5,
-   "g": 4,
+   "j": 6,
+   "g": 5,
    "p": 1,
-   "tf": 313,
-   "tc": 237,
-   "pts": 9
-  },
-  {
-   "equipo": "MENDEBALDEA",
-   "j": 5,
-   "g": 4,
-   "p": 1,
-   "tf": 338,
-   "tc": 288,
-   "pts": 9
+   "tf": 389,
+   "tc": 286,
+   "pts": 11
   },
   {
    "equipo": "C.B. MAKOAK",
-   "j": 5,
-   "g": 3,
+   "j": 6,
+   "g": 4,
    "p": 2,
-   "tf": 332,
-   "tc": 281,
-   "pts": 8
+   "tf": 398,
+   "tc": 332,
+   "pts": 10
+  },
+  {
+   "equipo": "MENDEBALDEA",
+   "j": 6,
+   "g": 4,
+   "p": 2,
+   "tf": 387,
+   "tc": 364,
+   "pts": 10
   },
   {
    "equipo": "ATZURRA SUGOIAK",
-   "j": 5,
+   "j": 6,
    "g": 3,
-   "p": 2,
-   "tf": 285,
-   "tc": 270,
-   "pts": 8
+   "p": 3,
+   "tf": 336,
+   "tc": 336,
+   "pts": 9
+  },
+  {
+   "equipo": "KANGRETX OLD STARS",
+   "j": 6,
+   "g": 3,
+   "p": 3,
+   "tf": 318,
+   "tc": 349,
+   "pts": 9
   },
   {
    "equipo": "CARMELITAS-BASABIDE",
@@ -636,26 +710,17 @@ window.DATOS = {
    "pts": 8
   },
   {
-   "equipo": "KANGRETX OLD STARS",
-   "j": 5,
-   "g": 2,
-   "p": 3,
-   "tf": 257,
-   "tc": 292,
-   "pts": 7
-  },
-  {
    "equipo": "OCCIDENT ATELARI LAKUA BASKET",
-   "j": 5,
+   "j": 6,
    "g": 0,
-   "p": 5,
-   "tf": 229,
-   "tc": 337,
-   "pts": 5
+   "p": 6,
+   "tf": 286,
+   "tc": 398,
+   "pts": 6
   }
  ],
  "ajustes": {
-  "clasificacion_jornada": "6",
+  "clasificacion_jornada": "7",
   "web_federacion": "https://www.basketaraba.com/es/fab-online/calendario-y-resultados-federacion-alavesa-de-baloncesto?grupo=1003&seccion=2"
  },
  "noticias": [
@@ -780,6 +845,22 @@ window.DATOS = {
     "El equipo llega con dos derrotas seguidas (Mendebaldea y Atzurra) y con ganas de cortar la racha antes de Navidad. Magoo (59 puntos en la temporada) y Casas (44, con 10 triples) son los que más han anotado. El cuerpo técnico pide lo de siempre: rebote, defensa y llegar desayunados.",
     "Un aviso para el vestuario: una derrota dejaría a Lakua a un solo punto y con el average particular a su favor. Y ya hay quien dice que, en 4ª categoría, los partidos se juegan en el patio de un colegio y el balón lo pone el que pierda.",
     "Antes del partido, toca calentar en la mesa. Hoy viernes se celebra la cena del club Kangretx Araba, que reúne a las tres familias de la casa: el Kangretx Old Stars, el Kangretx Legends y el Kangretx Fem. Habrá amigo invisible de gorros, así que se esperan gorros de lana, de Papá Noel, de chef y alguno que todavía no sabemos ni cómo describir. El cuerpo técnico recuerda que el domingo hay partido: el gorro puede quedarse puesto, la resaca no (Pani, va por ti).",
+    "¡Aúpa Kangretx!"
+   ]
+  },
+  {
+   "id": "cronica-lakua",
+   "fecha": "2026-12-13",
+   "seccion": "Crónica",
+   "titular": "Victoria con sufrimiento: el Kangretx salva la plaza en 3ª ante Lakua (61–57)",
+   "entradilla": "Otro arranque espeso y un final de infarto. Magoo firmó 21 puntos, Gaizka 13 y Pani apareció tras el descanso con la comida en los tobillos.",
+   "cuerpo": [
+    "No hará falta buscar pabellón en 4ª categoría. El Kangretx Old Stars ganó 61–57 a Occident Atelari Lakua Basket en Ibaiondo y cortó la racha de dos derrotas seguidas. Eso sí, nadie dijo que fuera a ser fácil.",
+    "El equipo volvió a empezar espeso. Tanto, que en el vestuario ya se comenta que hemos inventado la rueda de enfriamiento en vez de la de calentamiento: salimos a pista más fríos de lo que entramos. Lakua, que llegaba sin haber ganado ningún partido, olió la oportunidad y nos obligó a sufrir muchísimo hasta el final.",
+    "El sufrimiento no se quedó en la pista. Varios fanáticos siguieron el partido desde casa por la jornada virtual y, según sus propios testimonios, estuvieron al borde del infarto con cada actualización del marcador. El club ya estudia incluir un desfibrilador en el patrocinio de Japanese Head Spa.",
+    "Mención especial para Pani, que llegó heroicamente tras el descanso. Llegar, llegó, pero venía de una comida y se le notaba: jugó con la comida en los tobillos. Aun así sumó 6 puntos con un 2 de 2 en tiros libres, que es más de lo que muchos harían en plena digestión.",
+    "En lo individual, Magoo fue el hombre del partido con 21 puntos (9 canastas de 2 y un triple). Gaizka añadió 13, con 5 de 6 desde la línea de tiros libres en los momentos calientes, y Gabri sumó 5. Rueda estrenó su casillero de anotación en la temporada.",
+    "Con la victoria, el Kangretx sube al quinto puesto con 9 puntos (3 victorias y 3 derrotas), empatado con Atzurra. Próxima cita: el domingo 20 de diciembre, en casa ante Carmelitas-Basabide, al que ya ganamos en la primera jornada. El horario aún no está publicado.",
     "¡Aúpa Kangretx!"
    ]
   }
@@ -955,24 +1036,24 @@ window.DATOS = {
     {
      "local": "BAIGENE CORAZONISTAS",
      "visitante": "MENDEBALDEA",
-     "pl": null,
-     "pv": null,
+     "pl": 76,
+     "pv": 49,
      "fecha": "2026-12-12",
      "hora": "20:00"
     },
     {
      "local": "C.B. MAKOAK",
      "visitante": "ATZURRA SUGOIAK",
-     "pl": null,
-     "pv": null,
+     "pl": 66,
+     "pv": 51,
      "fecha": "2026-12-13",
      "hora": "12:30"
     },
     {
      "local": "KANGRETX OLD STARS",
      "visitante": "OCCIDENT ATELARI LAKUA BASKET",
-     "pl": null,
-     "pv": null,
+     "pl": 61,
+     "pv": 57,
      "fecha": "2026-12-13",
      "hora": "17:00"
     }
