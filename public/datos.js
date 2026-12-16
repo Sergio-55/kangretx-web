@@ -795,7 +795,7 @@ window.DATOS = {
     "En ataque, el acierto brilló por su ausencia. Menos puntería que el Baskonia de Juan Pedro Cazorla, resumía alguien en el banquillo. Los números le dan la razón: 2 de 13 en tiros libres y solo 2 triples, frente a los 7 del rival.",
     "Hubo un pequeño destello: el segundo cuarto se ganó 12–9 y al descanso el marcador era un 23–37 que todavía invitaba a soñar. Duró poco: un 11–22 en el tercer cuarto (34–59) cerró el partido.",
     "Gaizka fue el máximo anotador con 11 puntos, seguido de Josu (8), Casas y Magoo (7 cada uno) y Pani (6). Rueda se fue eliminado con cinco faltas.",
-    "Nuestro único consuelo es el buen rollo, y eso no hay quien nos lo quite. De hecho, lo mejor de la tarde llegó después del bocinazo final: el K.O. que jugamos los del equipo, con más tensión, más gritos y más celebraciones que los 40 minutos anteriores.",
+    "El único consuelo del Kangretx es el buen rollo, y eso no hay quien se lo quite. De hecho, lo mejor de la tarde llegó después del bocinazo final: el K.O. que se jugaron los propios jugadores, con más tensión, más gritos y más celebraciones que los 40 minutos anteriores.",
     "Próxima parada: la visita a Atzurra Sugoiak en la jornada 6, con día y hora todavía por confirmar. Toca ajustar la defensa. Y los tiros libres."
    ]
   },
@@ -829,7 +829,7 @@ window.DATOS = {
     "La jugada de la tarde, eso sí, no la va a olvidar. En un balón dividido, Maik se olvidó de que esto es baloncesto y entró con el pie, como un futbolista: despeje de central de los de antes. Ni el mismísimo Karmona, en sus tardes de gloria en Mendizorroza, la habría mandado más lejos. Los árbitros no supieron si pitar falta o saque de esquina. Él, por si acaso, completó la tarde con un triple, esta vez con las manos.",
     "En lo poco positivo, Gaizka fue el máximo anotador con 12 puntos y un 4 de 5 desde el tiro libre. Magoo puso 9, Manute 6, y René, Pani y Gabri sumaron 4 cada uno. Solo 2 triples en todo el partido, poco para remontar a nadie.",
     "Con esta derrota el Kangretx cae al sexto puesto con 7 puntos. Toca descansar: el fin de semana que viene no hay liga por el puente, y la próxima cita es la jornada 7, el 13 de diciembre en casa ante Occident Atelari Lakua Basket.",
-    "No está el horno para panes, mejor si nos dedicamos al PC Basket con el Jaén Paraíso."
+    "No está el horno para panes. Quizá a la plantilla le convenga refugiarse unos días en el PC Basket con el Jaén Paraíso."
    ]
   },
   {
@@ -856,13 +856,13 @@ window.DATOS = {
    "entradilla": "Otro arranque espeso y un final de infarto. Magoo firmó 21 puntos, Gaizka 13 y Pani apareció tras el descanso con la comida en los tobillos.",
    "cuerpo": [
     "No hará falta buscar pabellón en 4ª categoría. El Kangretx Old Stars ganó 61–57 a Occident Atelari Lakua Basket en Ibaiondo y cortó la racha de dos derrotas seguidas. Eso sí, nadie dijo que fuera a ser fácil.",
-    "El equipo volvió a empezar espeso. Tanto, que en el vestuario ya se comenta que hemos inventado la rueda de enfriamiento en vez de la de calentamiento: salimos a pista más fríos de lo que entramos. Lakua, que llegaba sin haber ganado ningún partido, olió la oportunidad y nos obligó a sufrir muchísimo hasta el final.",
+    "El equipo volvió a empezar espeso. Tanto, que en el vestuario ya se comenta que el equipo ha inventado la rueda de enfriamiento en vez de la de calentamiento: los jugadores salieron a pista más fríos de lo que entraron. Lakua, que llegaba sin haber ganado ningún partido, olió la oportunidad y obligó al Kangretx a sufrir muchísimo hasta el final.",
     "El sufrimiento no se quedó en la pista. Varios fanáticos siguieron el partido desde casa por la jornada virtual y, según sus propios testimonios, estuvieron al borde del infarto con cada actualización del marcador. El club ya estudia incluir un desfibrilador en el patrocinio de Japanese Head Spa.",
     "Mención especial para Pani, que llegó heroicamente tras el descanso. Llegar, llegó, pero venía de una comida y se le notaba: jugó con la comida en los tobillos. Aun así sumó 6 puntos con un 2 de 2 en tiros libres, que es más de lo que muchos harían en plena digestión.",
     "El descanso también dejó su momento. Alguien soltó un triple en el calentamiento que entró limpio, sin tocar aro… y ahí se quedó: el balón se atascó en la red. Sin escalera a mano, el Kangretx tiró de tradición y montó un castellet bajo la canasta. Rueda, en lo más alto, necesitó varios intentos, pero acabó desatascando la red entre los aplausos de la grada.",
     "En lo individual, Magoo fue el hombre del partido con 21 puntos (9 canastas de 2 y un triple). Gaizka añadió 13, con 5 de 6 desde la línea de tiros libres en los momentos calientes, y Gabri sumó 5. Rueda estrenó su casillero de anotación en la temporada.",
-    "Con la victoria, el Kangretx sube al quinto puesto con 9 puntos (3 victorias y 3 derrotas), empatado con Atzurra. Próxima cita: el domingo 20 de diciembre, en casa ante Carmelitas-Basabide, al que ya ganamos en la primera jornada. El horario aún no está publicado.",
-    "¡Aúpa Kangretx!"
+    "Con la victoria, el Kangretx sube al quinto puesto con 9 puntos (3 victorias y 3 derrotas), empatado con Atzurra. Próxima cita: el domingo 20 de diciembre, en casa ante Carmelitas-Basabide, al que el Kangretx ya ganó en la primera jornada. El horario aún no está publicado.",
+    "¡Viejas estreeeeellas!"
    ]
   }
  ],
