@@ -11,6 +11,6 @@ Configuración en Cloudflare:
 
 Para actualizar resultados o estadísticas: edita `public/datos.js` y haz commit; Cloudflare publica solo.
 
-## Estilo de las crónicas (noticias en `datos.js`)
+## Estilo de las noticias y crónicas (`noticias` en `datos.js`)
 - Escritas por un reportero externo al equipo, en tercera persona ("el Kangretx", "los jugadores"), nunca "nosotros/ganamos/nos". Puede escribir a favor del Kangretx y con humor, pero desde fuera.
 - No cerrar con "¡Aúpa Kangretx!". Cerrar con uno de estos gritos (ir alternando): "¡Viejas estreeeeellas!", "¡Gora Kangretx!" o "¡Nananananananana Kaangretx!".

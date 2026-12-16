@@ -761,11 +761,11 @@ window.DATOS = {
    "imagen": "noticias/patrocinio-japanese-head-spa.jpg",
    "pie": "Nuestra estrella, recibiendo su primer tratamiento en Japanese Head Spa.",
    "cuerpo": [
-    "El Kangretx Old Stars estrena patrocinador. Japanese Head Spa se suma al proyecto y su logo luce ya en lo más alto de nuestra web, justo al lado del escudo.",
+    "El Kangretx Old Stars estrena patrocinador. Japanese Head Spa se suma al proyecto y su logo luce ya en lo más alto de la web del equipo, justo al lado del escudo.",
     "Detrás de este acuerdo está Adrián Angulo, un auténtico mecenas del basket, a quien el vestuario quiere agradecer públicamente su colaboración y su confianza en un equipo con más veteranía que centímetros.",
-    "El apoyo llega en el momento justo. Como ya avanzó Mitxel Cuesta, el equipo está en el mercado buscando un 5, y la ayuda de Adrián será clave para encontrar a ese pívot que domine la zona y nos dé los rebotes que se nos escaparon contra Makoak.",
+    "El apoyo llega en el momento justo. Como ya avanzó Mitxel Cuesta, el equipo está en el mercado buscando un 5, y la ayuda de Adrián será clave para encontrar a ese pívot que domine la zona y le dé al equipo los rebotes que se le escaparon contra Makoak.",
     "Además, la plantilla ya tiene claro dónde recuperarse después de cada partido. Si las piernas no responden, al menos la cabeza llegará relajada.",
-    "Gracias, Adrián. ¡Aúpa Kangretx!"
+    "Gracias, Adrián. ¡Gora Kangretx!"
    ]
   },
   {
@@ -839,13 +839,13 @@ window.DATOS = {
    "titular": "Duelo en el sótano: el Kangretx y Lakua se juegan una plaza en 4ª categoría",
    "entradilla": "Sexto contra séptimo. Domingo 13 a las 17:00 en Ibaiondo (módulo 1). El que pierda, según fuentes del vestuario, baja a una categoría que todavía no existe.",
    "cuerpo": [
-    "Que nadie se asuste, pero el partido de este domingo es de los que marcan una temporada. El Kangretx Old Stars (6º, 2 victorias y 3 derrotas) recibe a Occident Atelari Lakua Basket (7º, todavía sin ganar) en el duelo de los dos últimos de la tabla. En juego, una plaza en la 4ª categoría. Que no existe, pero eso a nosotros no nos va a parar.",
-    "La cita es el domingo 13 de diciembre a las 17:00 en el Polideportivo Ibaiondo, módulo 1 (Landaberde). Jugamos como locales, así que se espera a la grada en pleno: familias, sobrinos y algún cuñado que viene solo por ver el minijuego en el móvil.",
-    "Los números invitan al optimismo, aunque con la boca pequeña. Lakua ha perdido sus cinco partidos y ha encajado 92 puntos contra Carmelitas, el mismo Carmelitas al que el Kangretx ganó en la primera jornada (65–61). La propiedad transitiva del baloncesto dice que deberíamos ganar de unos 35. La experiencia dice que mejor no fiarse.",
+    "Que nadie se asuste, pero el partido de este domingo es de los que marcan una temporada. El Kangretx Old Stars (6º, 2 victorias y 3 derrotas) recibe a Occident Atelari Lakua Basket (7º, todavía sin ganar) en el duelo de los dos últimos de la tabla. En juego, una plaza en la 4ª categoría. Que no existe, pero eso al Kangretx no lo va a parar.",
+    "La cita es el domingo 13 de diciembre a las 17:00 en el Polideportivo Ibaiondo, módulo 1 (Landaberde). El Kangretx juega como local, así que se espera a la grada en pleno: familias, sobrinos y algún cuñado que viene solo por ver el minijuego en el móvil.",
+    "Los números invitan al optimismo, aunque con la boca pequeña. Lakua ha perdido sus cinco partidos y ha encajado 92 puntos contra Carmelitas, el mismo Carmelitas al que el Kangretx ganó en la primera jornada (65–61). La propiedad transitiva del baloncesto dice que el Kangretx debería ganar de unos 35. La experiencia dice que mejor no fiarse.",
     "El equipo llega con dos derrotas seguidas (Mendebaldea y Atzurra) y con ganas de cortar la racha antes de Navidad. Magoo (59 puntos en la temporada) y Casas (44, con 10 triples) son los que más han anotado. El cuerpo técnico pide lo de siempre: rebote, defensa y llegar desayunados.",
     "Un aviso para el vestuario: una derrota dejaría a Lakua a un solo punto y con el average particular a su favor. Y ya hay quien dice que, en 4ª categoría, los partidos se juegan en el patio de un colegio y el balón lo pone el que pierda.",
-    "Antes del partido, toca calentar en la mesa. Hoy viernes se celebra la cena del club Kangretx Araba, que reúne a las tres familias de la casa: el Kangretx Old Stars, el Kangretx Legends y el Kangretx Fem. Habrá amigo invisible de gorros, así que se esperan gorros de lana, de Papá Noel, de chef y alguno que todavía no sabemos ni cómo describir. El cuerpo técnico recuerda que el domingo hay partido: el gorro puede quedarse puesto, la resaca no (Pani, va por ti).",
-    "¡Aúpa Kangretx!"
+    "Antes del partido, toca calentar en la mesa. Hoy viernes se celebra la cena del club Kangretx Araba, que reúne a las tres familias de la casa: el Kangretx Old Stars, el Kangretx Legends y el Kangretx Fem. Habrá amigo invisible de gorros, así que se esperan gorros de lana, de Papá Noel, de chef y alguno que esta redacción todavía no sabe ni cómo describir. El cuerpo técnico recuerda que el domingo hay partido: el gorro puede quedarse puesto, la resaca no (Pani, va por ti).",
+    "¡Nananananananana Kaangretx!"
    ]
   },
   {
