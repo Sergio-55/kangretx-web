@@ -759,7 +759,7 @@ window.DATOS = {
    "titular": "Japanese Head Spa, nuevo patrocinador del Kangretx Old Stars",
    "entradilla": "El club da las gracias a Adrián Angulo, mecenas del baloncesto, cuya colaboración ayudará a encontrar el 5 que tanto buscamos.",
    "imagen": "noticias/patrocinio-japanese-head-spa.jpg",
-   "pie": "Nuestra estrella, recibiendo su primer tratamiento en Japanese Head Spa.",
+   "pie": "La estrella del Kangretx, recibiendo su primer tratamiento en Japanese Head Spa.",
    "cuerpo": [
     "El Kangretx Old Stars estrena patrocinador. Japanese Head Spa se suma al proyecto y su logo luce ya en lo más alto de la web del equipo, justo al lado del escudo.",
     "Detrás de este acuerdo está Adrián Angulo, un auténtico mecenas del basket, a quien el vestuario quiere agradecer públicamente su colaboración y su confianza en un equipo con más veteranía que centímetros.",
