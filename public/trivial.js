@@ -14,42 +14,177 @@
   const barajar = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const tc = (s) => String(s || "").toLowerCase().replace(/(^|[\s\-.])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 
+  const uniq = (a) => [...new Set(a.filter((x) => x != null && x !== ""))];
+  // pregunta con 3 opciones falsas sacadas de un conjunto
+  function mk(c, p, ok, pool, d) {
+    ok = String(ok);
+    const ds = barajar(uniq(pool.map(String)).filter((x) => x !== ok)).slice(0, 3);
+    return ds.length < 3 ? null : { c, p, r: [ok, ...ds], d: d || "" };
+  }
+  // opciones numéricas cercanas (años, puntos…)
+  function num(c, p, ok, paso, d, min = 0) {
+    const s = new Set([ok]);
+    for (const k of barajar([1, 2, 3, 4, -1, -2, -3, -4])) { const v = ok + k * paso; if (v >= min && s.size < 4) s.add(v); }
+    return s.size < 4 ? null : { c, p, r: [...s].map(String), d: d || "" };
+  }
+  // marcadores parecidos al real
+  function marcador(c, p, a, b, d) {
+    const s = new Set([`${a}–${b}`]);
+    for (const [x, y] of barajar([[b, a], [a + 4, b], [a, b + 5], [a - 3, b + 2], [a + 2, b - 6], [a - 7, b - 1]])) if (s.size < 4 && x >= 0 && y >= 0) s.add(`${x}–${y}`);
+    return { c, p, r: [...s], d: d || "" };
+  }
+  const los = (eq) => "los " + (/Trail Blazers$/.test(eq) ? "Trail Blazers" : eq.split(" ").pop());
+  const temp = (y) => `${y - 1}-${String(y).slice(2)}`;
+  const NBA_EQUIPOS = ["Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets", "Chicago Bulls", "Cleveland Cavaliers", "Dallas Mavericks", "Denver Nuggets", "Detroit Pistons", "Golden State Warriors", "Houston Rockets", "Indiana Pacers", "Los Angeles Clippers", "Los Angeles Lakers", "Memphis Grizzlies", "Miami Heat", "Milwaukee Bucks", "Minnesota Timberwolves", "New Orleans Pelicans", "New York Knicks", "Oklahoma City Thunder", "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns", "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs", "Toronto Raptors", "Utah Jazz", "Washington Wizards"];
+
+  // Preguntas generadas con las tablas de trivial-datos.js
+  function generadas() {
+    const T = window.TRIVIAL_DATOS; if (!T) return [];
+    const out = [];
+    const F = T.nbaFinales || [];
+    const premios = [...Object.values(T.nbaMVP || {}), ...F.map((f) => f[3]), ...Object.values(T.nbaAnotador || {})];
+    const parUnico = (rows, i, j) => (r) => rows.filter((x) => x[i] === r[i] && x[j] === r[j]).length === 1;
+    const unicoF = parUnico(F, 1, 2);
+    for (const [y, ch, ru, mvp, coach] of F) {
+      const d = `${ch} ganó a ${ru}. MVP de las Finales: ${mvp}.`;
+      out.push(mk("nba", `¿Qué equipo ganó el anillo de la NBA en ${y}?`, ch, F.map((f) => f[1]).concat(F.map((f) => f[2])), d));
+      out.push(mk("nba", `Finales de la NBA de ${y}: ganaron ${los(ch)}. ¿Contra quién?`, ru, F.map((f) => f[2]).concat(NBA_EQUIPOS), d));
+      out.push(mk("nba", `¿Quién fue el MVP de las Finales de la NBA de ${y}?`, mvp, premios, d));
+      out.push(mk("nba", `¿Qué entrenador ganó el anillo de ${y} con ${los(ch)}?`, coach, F.map((f) => f[4]).concat(["Mike D'Antoni", "Tom Thibodeau", "Jerry Sloan", "George Karl", "Rick Adelman"]), d));
+      if (unicoF([y, ch, ru])) out.push(num("nba", `¿En qué año ganaron ${los(ch)} el anillo contra ${los(ru)}?`, y, 1, d, 2000));
+    }
+    const premio = (obj, f, extra) => Object.entries(obj || {}).forEach(([y, j]) => out.push(mk("nba", f(+y), j, [...Object.values(obj), ...extra])));
+    premio(T.nbaMVP, (y) => `¿Quién ganó el MVP de la temporada regular ${temp(y)} de la NBA?`, premios);
+    premio(T.nbaRookie, (y) => `¿Quién fue el Rookie del Año de la NBA en la temporada ${temp(y)}?`, []);
+    premio(T.nbaDefensor, (y) => `¿Quién fue elegido Mejor Defensor de la NBA en la temporada ${temp(y)}?`, []);
+    premio(T.nbaAnotador, (y) => `¿Quién fue el máximo anotador (puntos por partido) de la NBA en la temporada ${temp(y)}?`, premios);
+    premio(T.nbaMates, (y) => `¿Quién ganó el concurso de mates del All-Star de ${y}?`, []);
+    premio(T.nbaAllStarMVP, (y) => `¿Quién fue el MVP del All-Star Game de ${y}?`, premios);
+    premio(T.nbaTriples, (y) => `¿Quién ganó el concurso de triples del All-Star de ${y}?`, []);
+    premio(T.nbaSexto, (y) => `¿Quién fue elegido Mejor Sexto Hombre de la NBA en la temporada ${temp(y)}?`, []);
+    premio(T.nbaMejorado, (y) => `¿Quién fue elegido Jugador Más Mejorado de la NBA en la temporada ${temp(y)}?`, []);
+    // ¿con qué equipo ganó X el premio?
+    const conEquipo = (premioT, eqT, txt) => Object.entries(eqT || {}).forEach(([y, eq]) => { const j = (premioT || {})[y]; if (j) out.push(mk("nba", `¿Con qué equipo ganó ${j} ${txt} de la temporada ${temp(+y)}?`, eq, NBA_EQUIPOS.concat(Object.values(eqT)))); });
+    conEquipo(T.nbaMVP, T.nbaMVPEquipo, "el MVP");
+    conEquipo(T.nbaRookie, T.nbaRookieEquipo, "el Rookie del Año");
+    conEquipo(T.nbaAnotador, T.nbaAnotadorEquipo, "el título de máximo anotador");
+    conEquipo(T.nbaDefensor, T.nbaDefensorEquipo, "el premio al Mejor Defensor");
+    // ¿en qué temporada ganó X el premio? (solo si lo ganó una vez)
+    const cuando = (obj, txt, temporada = true) => {
+      const n = {}; for (const j of Object.values(obj || {})) n[j] = (n[j] || 0) + 1;
+      for (const [y, j] of Object.entries(obj || {})) if (n[j] === 1) {
+        const q = num("nba", "", +y, 1, "", 2000); if (!q) continue;
+        q.p = `¿En qué ${temporada ? "temporada" : "año"} ganó ${j} ${txt}?`; if (temporada) q.r = q.r.map((v) => temp(+v)); out.push(q);
+      }
+    };
+    cuando(T.nbaRookie, "el Rookie del Año");
+    cuando(T.nbaMates, "el concurso de mates", false);
+    cuando(T.nbaSexto, "el premio al Mejor Sexto Hombre");
+    cuando(T.nbaMejorado, "el premio al Jugador Más Mejorado");
+    cuando(Object.fromEntries(Object.entries(T.nbaMVP || {}).filter(([y]) => +y <= 2023)), "su único MVP");
+    for (const [y, j, eq] of T.nbaDraft || []) { const q = num("nba", `¿En qué año fue ${j} el número 1 del draft?`, y, 1, `Lo eligieron los ${eq}.`, 2000); if (q) out.push(q); }
+    for (const [y, j, eq] of T.nbaDraft || []) {
+      out.push(mk("nba", `¿A quién eligieron con el número 1 del draft de la NBA de ${y}?`, j, (T.nbaDraft || []).map((x) => x[1])));
+      out.push(mk("nba", `¿Qué equipo eligió a ${j} con el número 1 del draft de ${y}?`, eq, NBA_EQUIPOS.concat(["New Jersey Nets", "New Orleans Hornets"])));
+    }
+
+    const E = T.euroFinales || [];
+    const unicoE = parUnico(E, 1, 2);
+    const eqE = E.map((e) => e[1]).concat(E.map((e) => e[2]), ["Žalgiris", "Partizan", "Unicaja", "Baskonia", "Olimpia Milán", "Virtus Bolonia"]);
+    for (const [y, ch, ru, ciudad, mvp, coach] of E) {
+      const d = `${ch} ganó a ${ru} en ${ciudad}. MVP de la Final Four: ${mvp}.`;
+      out.push(mk("euroliga", `¿Qué equipo ganó la Euroliga de ${y}?`, ch, eqE, d));
+      out.push(mk("euroliga", `Euroliga ${y}: la ganó ${ch}. ¿A quién ganó en la final?`, ru, eqE, d));
+      out.push(mk("euroliga", `¿En qué ciudad se jugó la Final Four de la Euroliga de ${y}?`, ciudad, E.map((e) => e[3]).concat(["Vitoria", "Moscú", "Atenas", "Kaunas", "Belgrado", "Estambul", "Milán"]), d));
+      out.push(mk("euroliga", `¿Quién fue el MVP de la Final Four de la Euroliga de ${y}?`, mvp, E.map((e) => e[4]), d));
+      out.push(mk("euroliga", `¿Qué entrenador ganó la Euroliga de ${y} con ${ch}?`, coach, E.map((e) => e[5]).concat(["Pedro Martínez", "Dusko Ivanović", "Aíto García Reneses"]), d));
+      out.push(mk("euroliga", `¿En qué equipo jugaba ${mvp} cuando fue MVP de la Final Four de ${y}?`, ch, eqE, d));
+      if (unicoE([y, ch, ru])) out.push(num("euroliga", `¿En qué año ganó ${ch} la final de la Euroliga a ${ru}?`, y, 1, d, 2000));
+    }
+
+    const L = Object.entries(T.acbLiga || {});
+    const eqA = uniq(L.flatMap(([, v]) => v).concat(["Joventut", "Estudiantes", "Gran Canaria", "Unicaja", "Valencia Basket"]));
+    for (const [y, [ch, ru]] of L) {
+      const d = ru ? `${ch} ganó la final a ${ru}.` : "";
+      out.push(mk("acb", `¿Quién ganó la Liga ACB de la temporada ${temp(+y)}?`, ch, eqA, d));
+      if (ru) out.push(mk("acb", `Liga ACB ${temp(+y)}: la ganó ${ch}. ¿A quién ganó en la final?`, ru, eqA, d));
+    }
+    for (const [y, ch] of Object.entries(T.acbCopa || {})) out.push(mk("acb", `¿Quién ganó la Copa del Rey de ${y}?`, ch, eqA));
+
+    const P = [...(T.paises || []), ...(T.paises2 || [])];
+    const paises = P.map((x) => x[1]).concat(["España", "Estados Unidos", "Brasil", "Polonia", "Georgia"]);
+    for (const [j, pais, c] of P) out.push(mk(c, `¿De qué país es ${j}?`, pais, paises));
+    for (const [a, j, c] of T.apodos || []) out.push(mk(c, `¿A qué jugador llaman «${a}»?`, j, (T.apodos || []).filter((x) => x[2] === c).map((x) => x[1])));
+    for (const [club, ciudad, c] of T.ciudades || []) out.push(mk(c, `¿De qué ciudad es el ${club}?`, ciudad, (T.ciudades || []).map((x) => x[1])));
+    for (const [club, pab, c] of T.pabellones || []) out.push(mk(c, `¿Cómo se llama el pabellón del ${club}?`, pab, (T.pabellones || []).map((x) => x[1])));
+    for (const [j, eq] of T.espanolesNBA || []) out.push(mk("acb", `¿En qué equipo debutó ${j} en la NBA?`, eq, NBA_EQUIPOS));
+    return out.filter(Boolean);
+  }
+
   // Preguntas del Kangretx que salen de datos.js (siempre al día)
   function dinamicas() {
     const D = window.DATOS; if (!D) return [];
-    const out = [];
+    const out = [], K = "kangretx";
     const nom = (id) => (D.jugadores || []).find((j) => j.id === id)?.nombre || id;
-    const tot = {};
-    for (const g of Object.values(D.stats || {})) for (const [id, l] of Object.entries(g)) {
-      const t = tot[id] || (tot[id] = { pts: 0, t3: 0 });
-      t.pts += 2 * (+l.t2 || 0) + 3 * (+l.t3 || 0) + (+l.tl || 0); t.t3 += +l.t3 || 0;
-    }
-    for (const [k, txt] of [["pts", "puntos"], ["t3", "triples"]]) {
-      const r = Object.entries(tot).sort((a, b) => b[1][k] - a[1][k]);
-      if (r.length >= 4 && r[0][1][k] > r[1][1][k]) {
-        out.push({ c: "kangretx", p: k === "pts" ? "¿Quién es el máximo anotador del Kangretx esta temporada?" : "¿Quién ha metido más triples en el Kangretx esta temporada?",
-          r: [nom(r[0][0]), ...r.slice(1, 4).map((x) => nom(x[0]))], d: `${r[0][1][k]} ${txt} hasta la última jornada.` });
+    const todos = (D.jugadores || []).map((j) => j.nombre);
+    const pts = (l) => 2 * (+l.t2 || 0) + 3 * (+l.t3 || 0) + (+l.tl || 0);
+    const lider = (ent) => { const r = [...ent].sort((a, b) => b[1] - a[1]); return r.length > 1 && r[0][1] > r[1][1] ? r[0] : null; };
+    const partidos = (D.partidos || []).filter((p) => !p.descanso && p.nos != null && p.ellos != null);
+    for (const p of partidos) {
+      const riv = tc(p.rival), j = p.jornada, st = (D.stats || {})[p.id];
+      out.push(marcador(K, `¿Cómo acabó el partido de la jornada ${j} contra ${riv}? (Kangretx primero)`, p.nos, p.ellos, p.nos > p.ellos ? "Victoria del Kangretx." : "Derrota del Kangretx."));
+      if (!st) continue;
+      const e = Object.entries(st).map(([id, l]) => [id, pts(l)]);
+      const top = lider(e);
+      if (top) out.push(mk(K, `¿Quién fue el máximo anotador del Kangretx contra ${riv} (jornada ${j})?`, nom(top[0]), todos, `${top[1]} puntos.`));
+      const tri = lider(Object.entries(st).map(([id, l]) => [id, +l.t3 || 0]));
+      if (tri && tri[1] >= 2) out.push(mk(K, `¿Quién metió más triples del Kangretx contra ${riv} (jornada ${j})?`, nom(tri[0]), todos, `${tri[1]} triples.`));
+      for (const [id, v] of e) if (v >= 4) out.push(num(K, `¿Cuántos puntos metió ${nom(id)} contra ${riv} en la jornada ${j}?`, v, 2, "", 0));
+      for (const [id, l] of Object.entries(st)) {
+        if (+l.t3 >= 1) out.push(num(K, `¿Cuántos triples metió ${nom(id)} contra ${riv} en la jornada ${j}?`, +l.t3, 1, "", 0));
+        if (+l.tli >= 2) out.push(num(K, `¿Cuántos tiros libres metió ${nom(id)} contra ${riv} (jornada ${j}), de ${l.tli} intentos?`, +l.tl, 1, "", 0));
+        if (+l.f >= 3) out.push(num(K, `¿Cuántas faltas hizo ${nom(id)} contra ${riv} en la jornada ${j}?`, +l.f, 1, "", 0));
       }
     }
+    const tot = {};
+    for (const g of Object.values(D.stats || {})) for (const [id, l] of Object.entries(g)) {
+      const t = tot[id] || (tot[id] = { pts: 0, t3: 0, tl: 0, f: 0 });
+      t.pts += pts(l); t.t3 += +l.t3 || 0; t.tl += +l.tl || 0; t.f += +l.f || 0;
+    }
+    const T = Object.entries(tot);
+    for (const [k, txt, pr] of [["pts", "puntos", "¿Quién es el máximo anotador del Kangretx esta temporada?"], ["t3", "triples", "¿Quién ha metido más triples en el Kangretx esta temporada?"], ["tl", "tiros libres anotados", "¿Quién ha metido más tiros libres en el Kangretx esta temporada?"], ["f", "faltas", "¿Qué jugador del Kangretx ha hecho más faltas esta temporada?"]]) {
+      const l = lider(T.map(([id, t]) => [id, t[k]]));
+      if (l) out.push(mk(K, pr, nom(l[0]), todos, `${l[1]} ${txt} hasta la última jornada.`));
+    }
+    for (const [id, t] of T.sort((a, b) => b[1].pts - a[1].pts).slice(0, 8)) out.push(num(K, `¿Cuántos puntos lleva ${nom(id)} esta temporada?`, t.pts, 4, "", 0));
+    for (const [id, t] of T) if (t.t3 >= 2) out.push(num(K, `¿Cuántos triples lleva ${nom(id)} esta temporada?`, t.t3, 1, "", 0));
+    for (const j of D.jugadores || []) if (j.dorsal) out.push(mk(K, `¿Qué dorsal lleva ${j.nombre}?`, j.dorsal, (D.jugadores || []).map((x) => x.dorsal).concat(["0", "10", "23", "33"])));
     const cl = D.clasi || [];
     const i = cl.findIndex((x) => /kangretx/i.test(x.equipo));
     if (i >= 0 && cl.length >= 4) {
-      const pos = i + 1, ops = new Set([pos]);
-      for (const d of [1, -1, 2, -2, 3, -3]) { const v = pos + d; if (v >= 1 && v <= cl.length && ops.size < 4) ops.add(v); }
-      out.push({ c: "kangretx", p: `¿En qué puesto va el Kangretx en la clasificación tras la jornada ${D.ajustes?.clasificacion_jornada || "más reciente"}?`,
-        r: [...ops].map((v) => v + "º"), d: `${cl[i].pts} puntos: ${cl[i].g} victorias y ${cl[i].p} derrotas.` });
+      const ops = new Set([i + 1]);
+      for (const d of [1, -1, 2, -2, 3, -3]) { const v = i + 1 + d; if (v >= 1 && v <= cl.length && ops.size < 4) ops.add(v); }
+      out.push({ c: K, p: `¿En qué puesto va el Kangretx en la clasificación tras la jornada ${D.ajustes?.clasificacion_jornada || "más reciente"}?`, r: [...ops].map((v) => v + "º"), d: `${cl[i].pts} puntos: ${cl[i].g} victorias y ${cl[i].p} derrotas.` });
+      out.push(mk(K, `¿Qué equipo lidera el grupo del Kangretx tras la jornada ${D.ajustes?.clasificacion_jornada || "más reciente"}?`, tc(cl[0].equipo), cl.map((x) => tc(x.equipo))));
     }
-    const jug = (D.partidos || []).filter((p) => p.nos != null && p.ellos != null && !p.descanso).sort((a, b) => b.fecha.localeCompare(a.fecha));
-    if (jug.length) {
-      const u = jug[0], ok = `${u.nos}–${u.ellos}`, ops = new Set([ok]);
-      for (const [a, b] of [[u.ellos, u.nos], [u.nos + 4, u.ellos], [u.nos, u.ellos + 5], [u.nos - 3, u.ellos + 2]]) if (ops.size < 4) ops.add(`${a}–${b}`);
-      out.push({ c: "kangretx", p: `¿Cómo acabó el último partido del Kangretx, contra ${tc(u.rival)}? (Kangretx primero)`, r: [...ops], d: u.nos > u.ellos ? "Victoria." : "Derrota." });
+    const equipos = uniq((D.grupo || []).flatMap((g) => g.partidos.flatMap((m) => [m.local, m.visitante]))).map(tc);
+    for (const g of D.grupo || []) {
+      const jugada = g.partidos.some((m) => m.pl != null);
+      if (!jugada) continue;
+      if (g.descansa) out.push(mk(K, `¿Qué equipo descansó en la jornada ${g.jornada} del grupo del Kangretx?`, tc(g.descansa), equipos));
+      for (const m of g.partidos) if (m.pl != null && !/kangretx/i.test(m.local + m.visitante))
+        out.push(marcador(K, `Grupo del Kangretx, jornada ${g.jornada}: ${tc(m.local)} – ${tc(m.visitante)}. ¿Cómo acabó?`, m.pl, m.pv));
     }
-    return out;
+    const jug = partidos.sort((a, b) => b.fecha.localeCompare(a.fecha));
+    if (jug.length) { const u = jug[0]; out.push(marcador(K, `¿Cómo acabó el último partido del Kangretx, contra ${tc(u.rival)}? (Kangretx primero)`, u.nos, u.ellos)); }
+    const prox = (D.partidos || []).filter((p) => !p.descanso && p.nos == null).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+    if (prox) out.push(mk(K, `¿Contra quién juega el Kangretx su próximo partido (jornada ${prox.jornada})?`, tc(prox.rival), equipos.filter((x) => !/kangretx/i.test(x))));
+    return out.filter(Boolean);
   }
 
   function preparar() {
-    const pool = [...(window.TRIVIAL || []), ...dinamicas()].filter((q) => q && q.p && Array.isArray(q.r) && q.r.length >= 2);
+    const vistoP = new Set();
+    const pool = [...(window.TRIVIAL || []), ...generadas(), ...dinamicas()].filter((q) => q && q.p && Array.isArray(q.r) && q.r.length >= 2 && !vistoP.has(q.p) && vistoP.add(q.p));
     const vistas = new Set(JSON.parse(ls.get("kg_trivial_vistas") || "[]"));
     let sel = [];
     for (const [c, n] of Object.entries(REPARTO)) {
@@ -60,7 +195,7 @@
     if (sel.length < 10) sel.push(...barajar(pool.filter((q) => !sel.includes(q))).slice(0, 10 - sel.length));
     sel = barajar(sel);
     // recuerda las últimas preguntas vistas para no repetir enseguida
-    const nv = [...vistas, ...sel.map((q) => q.p)].slice(-120);
+    const nv = [...vistas, ...sel.map((q) => q.p)].slice(-600);
     ls.set("kg_trivial_vistas", JSON.stringify(nv));
     return sel.map((q) => { const ops = barajar(q.r.map((t, i) => ({ t, ok: i === 0 }))); return { ...q, ops }; });
   }

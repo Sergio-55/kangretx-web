@@ -17,5 +17,6 @@ Para actualizar resultados o estadísticas: edita `public/datos.js` y haz commit
 
 ## Trivial Kangretx (pestaña Juego → Trivial)
 - Las preguntas están en `public/trivial-preguntas.js`. Formato: `{ c: "nba" | "euroliga" | "acb" | "kangretx", p: "pregunta", r: ["CORRECTA", "incorrecta", "incorrecta", "incorrecta"], d: "dato que se enseña después" }`. La correcta va siempre la primera; el juego baraja las opciones.
+- `public/trivial-datos.js` tiene tablas (finales NBA y Euroliga, premios, drafts, Liga ACB, Copa, nacionalidades, apodos, pabellones…) con las que `trivial.js` genera cientos de preguntas automáticamente. Para ampliar, añade filas.
 - Cada partida: 3 NBA, 3 Euroliga, 2 ACB y Selección, 2 Kangretx. Las preguntas de máximo anotador, triplista, posición y último resultado se generan solas con `datos.js`.
 - Ranking propio en D1 (tabla `ranking_trivial`, `/api/ranking?juego=trivial`).
