@@ -127,6 +127,37 @@ body.hide-bars header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-h,240px)
 .jg-top .nm{min-width:0;overflow-wrap:anywhere;font-weight:500}
 .jg-top .pt{font-family:var(--f-num);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
 .jg-top li.me{background:var(--panel);box-shadow:inset 4px 0 0 var(--brick)}
+/* Trivial */
+.tv-stage{scroll-margin-top:140px;gap:14px;max-width:560px;width:100%;justify-self:center}
+.tv-intro{display:grid;gap:12px;text-align:center;justify-items:center;padding:8px 0}
+.tv-intro .jg-form{width:min(300px,100%)}
+.tv-intro .btn{min-width:180px}
+.tv-big{font-family:var(--f-num);font-size:28px;color:var(--brick);text-transform:uppercase;letter-spacing:.03em;line-height:1.1}
+.tv-intro p{margin:0}
+.tv-head{display:flex;align-items:center;gap:10px}
+.tv-prog{font-family:var(--f-num);color:var(--muted);font-variant-numeric:tabular-nums}
+.tv-pts{margin-left:auto;font-family:var(--f-num);color:var(--muted)}
+.tv-pts b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tv-cat{font-family:var(--f-num);text-transform:uppercase;letter-spacing:.06em}
+.tv-kangretx{background:var(--brick);color:var(--on-brick)}
+.tv-bar{height:6px;background:var(--panel);border-radius:999px;overflow:hidden}
+.tv-bar span{display:block;height:100%;width:100%;background:var(--si);border-radius:999px;transition:width .1s linear}
+.tv-bar span.warn{background:var(--no)}
+.tv-q{margin:0;font-size:20px;font-weight:500;line-height:1.3;text-wrap:pretty}
+.tv-ops{display:grid;gap:8px}
+.tv-op{display:flex;align-items:center;gap:12px;text-align:left;font:500 16px var(--f-body);color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tv-op:not(:disabled):hover{border-color:var(--brick)}
+.tv-op:disabled{cursor:default}
+.tv-l{flex:none;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:var(--card);font-family:var(--f-num);font-weight:700;color:var(--muted)}
+.tv-op.ok{background:var(--si-bg);border-color:var(--si)}
+.tv-op.ok .tv-l{background:var(--si);color:var(--card)}
+.tv-op.ko{background:var(--no-bg);border-color:var(--no)}
+.tv-op.ko .tv-l{background:var(--no);color:var(--card)}
+.tv-fb{display:grid;gap:8px;border-radius:12px;padding:12px;background:var(--panel)}
+.tv-fb strong{font-family:var(--f-num);font-size:18px;text-transform:uppercase;letter-spacing:.03em}
+.tv-fb.si strong{color:var(--si)}.tv-fb.no strong{color:var(--no)}
+.tv-fb p{margin:0;color:var(--muted)}
+.tv-fb .btn{justify-self:end}
 .subnav{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:12px;justify-self:start;max-width:100%;overflow-x:auto;scrollbar-width:none}
 @media (max-width:420px){.subnav{justify-self:stretch}.subnav a{flex:1 1 auto;text-align:center;padding:8px 8px;font-size:14px}}
 .subnav a{font:600 15px var(--f-body);padding:8px 14px;border-radius:9px;color:var(--muted);text-decoration:none;white-space:nowrap}
@@ -288,12 +319,14 @@ a.ext{color:var(--brick-2);font-weight:600}
 
 <script src="datos.js"></script>
 <script src="juego.js"></script>
+<script src="trivial-preguntas.js"></script>
+<script src="trivial.js"></script>
 <script>
 const TEAM = "Kangretx Old Stars";
 const CLASI_URL = "https://www.basketaraba.com/es/fab-online/clasificaciones-federacion-alavesa-de-baloncesto?grupo=1003&seccion=0";
 const S = {loaded:false, error:false, partidos:[], jugadores:[], asis:{}, stats:{}, clasi:[], ajustes:{}, hoy:null,
   me:null, sel:null, statView:"partido", statSel:null, statSort:"pts", pending:0};
-const tabs = ["proximo","noticias","calendario","jornadas","clasificacion","estadisticas","asistencia","plantilla","juego"];
+const tabs = ["proximo","noticias","calendario","jornadas","clasificacion","estadisticas","asistencia","plantilla","juego","trivial"];
 S.auth=null;
 try{ S.auth = JSON.parse(localStorage.getItem("kg_auth")||"null"); }catch(e){}
 S.me = S.auth?.jugador || null;
@@ -309,8 +342,8 @@ const fmt1 = n => (Math.round(n*10)/10).toLocaleString("es-ES",{minimumFractionD
 const isUs = n => /kangretx/i.test(n||"");
 
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,2600); }
-const GROUPS={inicio:["proximo"],noticias:["noticias"],partidos:["calendario","jornadas","clasificacion"],asistencia:["asistencia"],equipo:["estadisticas","plantilla"],juego:["juego"]};
-const SUBLABEL={calendario:"Kangretx",jornadas:"Jornadas",clasificacion:"Clasificación",estadisticas:"Estadísticas",plantilla:"Plantilla"};
+const GROUPS={inicio:["proximo"],noticias:["noticias"],partidos:["calendario","jornadas","clasificacion"],asistencia:["asistencia"],equipo:["estadisticas","plantilla"],juego:["juego","trivial"]};
+const SUBLABEL={calendario:"Kangretx",jornadas:"Jornadas",clasificacion:"Clasificación",estadisticas:"Estadísticas",plantilla:"Plantilla",juego:"Triples",trivial:"Trivial"};
 const groupOf=t=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(t));
 const lastSub={};
 function subnav(t){
@@ -541,8 +574,10 @@ function render(){
     a.setAttribute("href","#"+(lastSub[k]||GROUPS[k][0]));
     if(k===grp) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
     a.classList.toggle("dot", k==="asistencia" && pend); });
-  if(t==="juego"){ if(!(window.KJuego&&KJuego.mounted())){ $("#app").innerHTML=""; if(window.KJuego) KJuego.mount($("#app")); else $("#app").innerHTML=`<div class="card empty"><strong>Cargando el juego…</strong></div>`; } return; }
-  if(window.KJuego) KJuego.unmount();
+  const GAMES={juego:window.KJuego,trivial:window.KTrivial};
+  for(const [k,m] of Object.entries(GAMES)) if(k!==t && m) m.unmount();
+  if(t in GAMES){ const m=GAMES[t]; if(!(m&&m.mounted()&&$("#app").dataset.game===t)){ $("#app").dataset.game=t; $("#app").innerHTML=subnav(t)+`<div id="game-host"></div>`; if(m) m.mount($("#game-host")); else $("#game-host").innerHTML=`<div class="card empty"><strong>Cargando el juego…</strong></div>`; } return; }
+  delete $("#app").dataset.game;
   const keep={}; document.querySelectorAll("#app input[id]").forEach(el=>keep[el.id]=el.value); const fid=document.activeElement?.id;
   $("#app").innerHTML=subnav(t)+({proximo:vProximo,noticias:vNoticias,calendario:vCalendario,jornadas:vJornadas,clasificacion:vClasificacion,estadisticas:vEstadisticas,asistencia:vAsistencia,plantilla:vPlantilla})[t]();
   for(const [id,v] of Object.entries(keep)){ const el=document.getElementById(id); if(el) el.value=v; }

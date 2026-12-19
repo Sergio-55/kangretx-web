@@ -1,6 +1,6 @@
 // Worker de la web del Kangretx Old Stars.
 // Sirve la web (carpeta public/), la API de asistencia (/api/asistencia, /api/acceso)
-// y el ranking del minijuego (/api/ranking).
+// y los rankings de los minijuegos (/api/ranking, /api/ranking?juego=trivial).
 import { listar, guardar, acceso, json } from "../lib/asistencia.js";
 import { verRanking, guardarPuntuacion } from "../lib/ranking.js";
 
