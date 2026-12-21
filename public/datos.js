@@ -1,7 +1,7 @@
 // Datos de la web del Kangretx Old Stars.
 // Para actualizar: cambia estos datos y vuelve a subir la carpeta a Netlify.
 window.DATOS = {
- "actualizado": "2026-12-14",
+ "actualizado": "2026-12-21",
  "partidos": [
   {
    "id": "j01",
@@ -97,13 +97,13 @@ window.DATOS = {
   {
    "id": "j08",
    "descanso": false,
-   "ellos": null,
+   "ellos": 60,
    "fecha": "2026-12-20",
    "hora": "",
    "jornada": 8,
    "local": true,
    "lugar": "",
-   "nos": null,
+   "nos": 53,
    "notas": "",
    "rival": "CARMELITAS-BASABIDE"
   },
@@ -657,21 +657,21 @@ window.DATOS = {
  "clasi": [
   {
    "equipo": "BAIGENE CORAZONISTAS",
-   "j": 6,
-   "g": 5,
+   "j": 7,
+   "g": 6,
    "p": 1,
-   "tf": 389,
-   "tc": 286,
-   "pts": 11
+   "tf": 441,
+   "tc": 328,
+   "pts": 13
   },
   {
    "equipo": "C.B. MAKOAK",
-   "j": 6,
-   "g": 4,
+   "j": 7,
+   "g": 5,
    "p": 2,
-   "tf": 398,
-   "tc": 332,
-   "pts": 10
+   "tf": 482,
+   "tc": 409,
+   "pts": 12
   },
   {
    "equipo": "MENDEBALDEA",
@@ -684,43 +684,43 @@ window.DATOS = {
   },
   {
    "equipo": "ATZURRA SUGOIAK",
-   "j": 6,
+   "j": 7,
    "g": 3,
-   "p": 3,
-   "tf": 336,
-   "tc": 336,
-   "pts": 9
+   "p": 4,
+   "tf": 378,
+   "tc": 388,
+   "pts": 10
   },
   {
    "equipo": "KANGRETX OLD STARS",
-   "j": 6,
+   "j": 7,
    "g": 3,
-   "p": 3,
-   "tf": 318,
-   "tc": 349,
-   "pts": 9
+   "p": 4,
+   "tf": 371,
+   "tc": 409,
+   "pts": 10
   },
   {
    "equipo": "CARMELITAS-BASABIDE",
-   "j": 6,
-   "g": 2,
+   "j": 7,
+   "g": 3,
    "p": 4,
-   "tf": 365,
-   "tc": 414,
-   "pts": 8
+   "tf": 425,
+   "tc": 467,
+   "pts": 10
   },
   {
    "equipo": "OCCIDENT ATELARI LAKUA BASKET",
-   "j": 6,
+   "j": 7,
    "g": 0,
-   "p": 6,
-   "tf": 286,
-   "tc": 398,
-   "pts": 6
+   "p": 7,
+   "tf": 363,
+   "tc": 482,
+   "pts": 7
   }
  ],
  "ajustes": {
-  "clasificacion_jornada": "7",
+  "clasificacion_jornada": "8",
   "web_federacion": "https://www.basketaraba.com/es/fab-online/calendario-y-resultados-federacion-alavesa-de-baloncesto?grupo=1003&seccion=2"
  },
  "noticias": [
@@ -1068,20 +1068,20 @@ window.DATOS = {
     {
      "local": "BAIGENE CORAZONISTAS",
      "visitante": "ATZURRA SUGOIAK",
-     "pl": null,
-     "pv": null
+     "pl": 52,
+     "pv": 42
     },
     {
      "local": "C.B. MAKOAK",
      "visitante": "OCCIDENT ATELARI LAKUA BASKET",
-     "pl": null,
-     "pv": null
+     "pl": 84,
+     "pv": 77
     },
     {
      "local": "KANGRETX OLD STARS",
      "visitante": "CARMELITAS-BASABIDE",
-     "pl": null,
-     "pv": null
+     "pl": 53,
+     "pv": 60
     }
    ]
   },
