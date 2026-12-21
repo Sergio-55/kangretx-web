@@ -102,7 +102,7 @@ window.DATOS = {
    "hora": "",
    "jornada": 8,
    "local": true,
-   "lugar": "",
+   "lugar": "Polideportivo L.0.3. · Sansomendi, Vitoria",
    "nos": 53,
    "notas": "",
    "rival": "CARMELITAS-BASABIDE"
@@ -863,6 +863,23 @@ window.DATOS = {
     "En lo individual, Magoo fue el hombre del partido con 21 puntos (9 canastas de 2 y un triple). Gaizka añadió 13, con 5 de 6 desde la línea de tiros libres en los momentos calientes, y Gabri sumó 5. Rueda estrenó su casillero de anotación en la temporada.",
     "Con la victoria, el Kangretx sube al quinto puesto con 9 puntos (3 victorias y 3 derrotas), empatado con Atzurra. Próxima cita: el domingo 20 de diciembre, en casa ante Carmelitas-Basabide, al que el Kangretx ya ganó en la primera jornada. El horario aún no está publicado.",
     "¡Viejas estreeeeellas!"
+   ]
+  },
+  {
+   "id": "cronica-carmelitas-j8",
+   "fecha": "2026-12-20",
+   "seccion": "Crónica",
+   "titular": "Lakua 03, el templo maldito: Carmelitas se toma la revancha (53–60)",
+   "entradilla": "Segunda visita a la pista de Sansomendi y segunda derrota. La defensa del Kangretx sigue en paradero desconocido y el objetivo para lo que queda de temporada ya está fijado: tener más cenas que derrotas.",
+   "cuerpo": [
+    "Hay pabellones que no se le dan bien a nadie, y luego está Lakua 03 para el Kangretx Old Stars. El equipo cayó 53–60 ante Carmelitas-Basabide en la octava jornada y ya suma dos visitas y dos derrotas en la pista de Sansomendi: antes fue Mendebaldea (48–70) y ahora Carmelitas. En el vestuario ya nadie lo llama polideportivo. Lo llaman el templo maldito.",
+    "La derrota escuece más porque Carmelitas era el rival al que el Kangretx ganó en la primera jornada (65–61). Arranca la segunda vuelta y los de Basabide se han cobrado la deuda con intereses.",
+    "El problema volvió a estar atrás. La defensa del Kangretx es como la p de Mapfre: figura en el nombre, pero no hay manera de verla. Carmelitas encontró canastas fáciles durante toda la tarde, y en la grada alguien echó cuentas: si se donara un euro por cada defensa mal hecha, con lo de este domingo se podría construir un colegio en Sierra Leona. Puede que hasta con gimnasio.",
+    "En ataque el equipo dejó 53 puntos, una cifra que en otras tardes habría dado para competir. Esta vez no bastó con meterla: hacía falta que el rival no la metiera.",
+    "El Kangretx cierra la primera vuelta con 3 victorias y 4 derrotas y sigue quinto con 10 puntos, en un empate a cuatro con Mendebaldea, Atzurra y la propia Carmelitas. La tabla está tan apretada que un par de buenas tardes pueden cambiarlo todo, y un par de malas, también.",
+    "Desde el vestuario llega un objetivo claro para lo que queda: tener más cenas que derrotas. Con la Navidad a la vuelta de la esquina, el primer marcador parece fácil de ajustar. El segundo exige ponerse las pilas.",
+    "Toca parón. En la jornada 9 (10 de enero) el Kangretx descansa, y la siguiente cita es el 24 de enero en la pista de C.B. Makoak, que ya ganó a los Old Stars en la jornada 3. El horario aún no está publicado. Hay un mes para encontrar la defensa: se ruega a quien la vea que avise al cuerpo técnico.",
+    "¡Nananananananana Kaangretx!"
    ]
   }
  ],
