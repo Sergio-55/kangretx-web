@@ -14,6 +14,7 @@ Para actualizar resultados o estadísticas: edita `public/datos.js` y haz commit
 ## Estilo de las noticias y crónicas (`noticias` en `datos.js`)
 - Escritas por un reportero externo al equipo, en tercera persona ("el Kangretx", "los jugadores"), nunca "nosotros/ganamos/nos". Puede escribir a favor del Kangretx y con humor, pero desde fuera.
 - No cerrar con "¡Aúpa Kangretx!". Cerrar con uno de estos gritos (ir alternando): "¡Viejas estreeeeellas!", "¡Gora Kangretx!" o "¡Nananananananana Kaangretx!".
+- Magoo (Armentia) es quien encarga las crónicas: se le puede mencionar y destacar, pero de forma humilde (sus números y poco más). Nada de "tiró del carro", "hombre del partido" ni elogios grandilocuentes.
 
 ## Trivial Kangretx (pestaña Juego → Trivial)
 - Las preguntas están en `public/trivial-preguntas.js`. Formato: `{ c: "nba" | "euroliga" | "acb" | "kangretx", p: "pregunta", r: ["CORRECTA", "incorrecta", "incorrecta", "incorrecta"], d: "dato que se enseña después" }`. La correcta va siempre la primera; el juego baraja las opciones.
