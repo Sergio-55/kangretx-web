@@ -878,7 +878,7 @@ window.DATOS = {
     "En ataque el equipo dejó 53 puntos, una cifra que en otras tardes habría dado para competir. Esta vez no bastó con meterla: hacía falta que el rival no la metiera.",
     "El Kangretx cierra la primera vuelta con 3 victorias y 4 derrotas y sigue quinto con 10 puntos, en un empate a cuatro con Mendebaldea, Atzurra y la propia Carmelitas. La tabla está tan apretada que un par de buenas tardes pueden cambiarlo todo, y un par de malas, también.",
     "Desde el vestuario llega un objetivo claro para lo que queda: tener más cenas que derrotas. Con la Navidad a la vuelta de la esquina, el primer marcador parece fácil de ajustar. El segundo exige ponerse las pilas.",
-    "Toca parón. En la jornada 9 (10 de enero) el Kangretx descansa, y la siguiente cita es el 24 de enero en la pista de C.B. Makoak, que ya ganó a los Old Stars en la jornada 3, aquella vez en el templo maldito. Al menos esta vez el partido será fuera de Lakua 03. El horario aún no está publicado. Hay un mes para encontrar la defensa: se ruega a quien la vea que avise al cuerpo técnico.",
+    "Toca parón. En la jornada 9 (10 de enero) el Kangretx descansa, y la siguiente cita es el 24 de enero en la pista de C.B. Makoak, que ya ganó a los Old Stars en la jornada 3, precisamente en el templo maldito. El horario aún no está publicado. Hay un mes para encontrar la defensa: se ruega a quien la vea que avise al cuerpo técnico.",
     "¡Nananananananana Kaangretx!"
    ]
   }
